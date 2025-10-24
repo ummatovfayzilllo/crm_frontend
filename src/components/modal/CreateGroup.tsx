@@ -2,13 +2,13 @@
 
 import React, { useEffect, useState } from "react"
 import { Groupes, Staffs, Courses, Rooms } from "@/features"
-import { useModalStore } from "@/lib/ui.state"
 import { X } from "lucide-react"
 import { Group } from "@/types"
 
 type CreateGroupProps = {
   setModal: React.Dispatch<React.SetStateAction<boolean>>;
   setGroupes : React.Dispatch<React.SetStateAction<Group[]>>
+  
 };
 
 function CreateGroup({setModal,setGroupes} : CreateGroupProps) {

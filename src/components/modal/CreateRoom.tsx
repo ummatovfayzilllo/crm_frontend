@@ -1,8 +1,14 @@
 "use client"
 import { Rooms } from "@/features"
+import { Room } from "@/types"
 import React, { useState } from "react"
 
-function CreateRoom() {
+interface CreateroomPropsType {
+  setModal: React.Dispatch<React.SetStateAction<boolean>>
+  setRooms: React.Dispatch<React.SetStateAction<Room>>
+}
+
+function CreateRoom({ setModal, setRooms }: CreateroomPropsType) {
   const [form, setForm] = useState({
     name: "",
     romNumber: 0,
@@ -29,7 +35,7 @@ function CreateRoom() {
     }
 
     try {
-      const result = await Rooms.createRoom(data)  
+      const result = await Rooms.createRoom(data)
 
       console.log("✅ Room created:", result)
       alert("Room successfully created!")
@@ -41,7 +47,10 @@ function CreateRoom() {
 
   return (
     <div className="fixed top-0 right-0 h-screen w-[30%] border-l-2 bg-white shadow-2xl overflow-y-auto p-4">
-      <h2 className="text-xl font-semibold mb-4">Create Room</h2>
+      <div className="flex">
+        <h2 className="text-xl font-semibold mb-4">Create Room</h2>
+        <button className="rounded-2xl shadow-2xl p-2 " onClick={() => setModal(false)}>Close</button>
+      </div>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <input
