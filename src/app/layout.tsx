@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Providers from "./Providers";
+import Header from "@/components/Header";
+import Left from "@/components/Left";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +30,27 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <Providers>
+          <div className="h-screen w-screen flex flex-col overflow-hidden">
+            {/* Header */}
+            <div className="flex-none">
+              <Header />
+            </div>
+
+            {/* Asosiy qism */}
+            <div className="flex flex-1 overflow-hidden">
+              {/* Chap panel */}
+              <div className="!w-[17%] border-r overflow-y-auto px-2 bg-violet-400 pt-4">
+                <Left />
+              </div>
+
+              {/* O'ng qism */}
+              <div className="flex-1 overflow-y-auto !w-[73%] px-4">
+                  {children}
+              </div>
+            </div>
+          </div>
+        </Providers>
       </body>
     </html>
   );
