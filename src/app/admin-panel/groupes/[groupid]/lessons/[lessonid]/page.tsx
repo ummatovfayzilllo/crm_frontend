@@ -3,7 +3,6 @@
 import { useAllFetchedData, useSelectedStore } from "@/lib/ui.state"
 import { Lesson, Staff } from "@/types"
 import React, { useEffect, useMemo, useState } from "react"
-import { CircularProgress } from "@mui/material"
 import { ArrowLeft } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { Lessons, Staffs } from "@/features"
@@ -81,7 +80,7 @@ function LessonPage({ params }: LessonPageParamsType) {
   if (loadingLesson)
     return (
       <div className="flex justify-center items-center h-screen text-gray-600">
-        <CircularProgress size={80} />
+        <div className="animate-spin h-5 w-5 border-2 border-blue-600 border-t-transparent rounded-full mx-auto" />
         <p className="ml-3 text-lg">Dars ma’lumotlari yuklanmoqda...</p>
       </div>
     )
@@ -178,7 +177,7 @@ function LessonPage({ params }: LessonPageParamsType) {
 
         {loadingStudents ? (
           <div className="flex justify-center py-6 text-gray-500">
-            <CircularProgress size={50} />
+            <div className="animate-spin h-5 w-5 border-2 border-blue-600 border-t-transparent rounded-full mx-auto" />
           </div>
         ) : (
           <CreateAttendence lessonId={lessonid} students={students} />

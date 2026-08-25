@@ -2,46 +2,44 @@
 
 import { useAllFetchedData } from '@/lib/ui.state'
 import React from 'react'
-import { People, School, Group, Book, MeetingRoom, Schedule } from '@mui/icons-material'
-
-function Statistika() {
+import { Users, GraduationCap, UsersRound, BookOpen, DoorOpen, Clock } from "lucide-react";function Statistika() {
   const { students, teachers, groupes, courses, rooms, lessons } = useAllFetchedData()
 
   const stats = [
     {
       title: "O‘quvchilar",
       value: students.length,
-      icon: <People className="text-blue-500" />,
+      icon: <Users className="text-blue-500" />,
       bg: "bg-blue-50"
     },
     {
       title: "O‘qituvchilar",
       value: teachers.length,
-      icon: <School className="text-green-500" />,
+      icon: <GraduationCap className="text-green-500" />,
       bg: "bg-green-50"
     },
     {
       title: "Guruhlar",
       value: groupes.length,
-      icon: <Group className="text-purple-500" />,
+      icon: <UsersRound className="text-purple-500" />,
       bg: "bg-purple-50"
     },
     {
       title: "Kurslar",
       value: courses.length,
-      icon: <Book className="text-yellow-500" />,
+      icon: <BookOpen className="text-yellow-500" />,
       bg: "bg-yellow-50"
     },
     {
       title: "Xonalar",
       value: rooms.length,
-      icon: <MeetingRoom className="text-pink-500" />,
+      icon: <DoorOpen className="text-pink-500" />,
       bg: "bg-pink-50"
     },
     {
       title: "Darslar",
       value: lessons.length,
-      icon: <Schedule className="text-indigo-500" />,
+      icon: <Clock className="text-indigo-500" />,
       bg: "bg-indigo-50"
     },
   ]

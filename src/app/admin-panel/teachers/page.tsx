@@ -6,9 +6,7 @@ import { useRouter } from "next/navigation"
 import CreateUser from "@/components/modal/CreateUser"
 import { User } from "@/types"
 import api from "@/lib/axios"
-import { Button } from "@mui/material"
-
-export default function Teachers() {
+import { Button } from "@/components/ui/button";export default function Teachers() {
   const { teachers, loading, error, setTeachers } = useAllFetchedData()
   const router = useRouter()
   const [isOpenModal, setIsOpenModal] = useState<boolean>(false)
@@ -61,10 +59,9 @@ export default function Teachers() {
           <p className="text-sm text-gray-500 mt-1">Barcha o'qituvchilar ro'yxati va ularni boshqarish.</p>
         </div>
         <Button 
-          variant="contained" 
+          variant="default" 
           onClick={() => setIsOpenModal(true)}
           className="bg-blue-600 hover:bg-blue-700 shadow-sm text-sm py-2 px-5 rounded-xl capitalize transition-all w-full sm:w-auto"
-          disableElevation
         >
           + Yangi qo'shish
         </Button>

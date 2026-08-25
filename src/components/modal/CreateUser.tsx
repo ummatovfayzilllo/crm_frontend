@@ -3,9 +3,7 @@ import React, { useEffect, useState } from "react"
 import { Users } from "@/features"
 import { useAllFetchedData } from "@/lib/ui.state"
 import { User } from "@/types"
-import { Button } from "@mui/material"
-
-interface CreateUserProps {
+import { Button } from "@/components/ui/button";interface CreateUserProps {
   onSuccess?: (res : User) => void // 🔹 muvaffaqiyatdan keyin ishlaydigan callback
   setModal : React.Dispatch<React.SetStateAction<boolean>>
 }
@@ -81,7 +79,7 @@ function CreateUser({ onSuccess ,setModal}: CreateUserProps) {
     <div className="w-[400px] flex flex-col space-y-10 p-4 rounded-2xl bg-gradient-to-b from-green-400 to-violet-500">
       <div className="flex justify-between">
         <h1>Yangi qo'shish</h1>
-        <Button variant="contained" onClick={() => setModal(false)}>x</Button>
+        <Button variant="default" onClick={() => setModal(false)}>x</Button>
       </div>
       <form onSubmit={createUser} className="flex flex-col gap-4">
         <input name="firstName" type="text" placeholder="First name"

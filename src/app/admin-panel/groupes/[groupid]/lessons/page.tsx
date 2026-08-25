@@ -3,7 +3,6 @@
 import React, { useEffect, useState, useMemo } from "react"
 import { useRouter } from "next/navigation"
 import { ArrowLeft } from "lucide-react"
-import { Button, CircularProgress } from "@mui/material"
 import { Group, Lesson } from "@/types"
 import { Groupes, Lessons } from "@/features"
 import { useAllFetchedData, useSelectedStore } from "@/lib/ui.state"
@@ -62,7 +61,7 @@ export default function LessonsRender({ params }: { params: Promise<{ groupid: s
   if (loading) {
     return (
       <div className="flex justify-center items-center h-screen text-gray-600">
-        <CircularProgress size={80} />
+        <div className="animate-spin h-5 w-5 border-2 border-blue-600 border-t-transparent rounded-full mx-auto" />
         <p className="ml-3 text-lg">Darslar yuklanmoqda...</p>
       </div>
     )
@@ -86,13 +85,12 @@ export default function LessonsRender({ params }: { params: Promise<{ groupid: s
           Ortga
         </button>
 
-        <Button
-          variant="contained"
-          color="primary"
+        <button
           onClick={() => setIsOpenModal(true)}
+          className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition"
         >
           Yangi dars qo‘shish
-        </Button>
+        </button>
       </div>
 
       {/* Lessons table */}
@@ -152,15 +150,12 @@ export default function LessonsRender({ params }: { params: Promise<{ groupid: s
       {isOpenModal && group && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
           <div className="bg-white rounded-xl shadow-lg p-6 w-full max-w-lg relative">
-            <Button
-              variant="outlined"
-              color="error"
-              size="small"
+            <button
               onClick={() => setIsOpenModal(false)}
-              className="absolute top-2 right-2"
+              className="absolute top-2 right-2 text-red-500 hover:text-red-700 transition"
             >
               Yopish
-            </Button>
+            </button>
             <CreateLesson
               props={{ group, setLessons, setModal: setIsOpenModal }}
             />

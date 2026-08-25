@@ -2,8 +2,7 @@
 
 import React, { useEffect, useMemo } from "react"
 import { useAllFetchedData, useSelectedStore } from "@/lib/ui.state"
-import { Button } from "@mui/material"
-import { useRouter } from "next/navigation"
+import { Button } from "@/components/ui/button";import { useRouter } from "next/navigation"
 import { ArrowLeft } from "lucide-react"
 
 export default function GroupeRender({ params }: { params: Promise<{ groupid: string }> }) {

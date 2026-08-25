@@ -4,7 +4,6 @@ import { StudentGroupes } from '@/features'
 import { useAllFetchedData } from '@/lib/ui.state'
 import { Staff, Group } from '@/types'
 import React, { useEffect, useMemo, useState } from 'react'
-import { CircularProgress } from '@mui/material'
 import api from '@/lib/axios'
 import { useRouter } from 'next/navigation'
 
@@ -73,7 +72,7 @@ function StudentPage({ params }: StudentPagePropsType) {
     if (loading) {
         return (
             <div className="flex justify-center items-center h-screen">
-                <CircularProgress size={100} />
+                <div className="animate-spin h-5 w-5 border-2 border-blue-600 border-t-transparent rounded-full mx-auto" />
             </div>
         )
     }

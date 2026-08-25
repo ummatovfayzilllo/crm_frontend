@@ -1,18 +1,6 @@
 "use client"
 
 import React, { useEffect, useState } from "react"
-import {
-    Table,
-    TableBody,
-    TableCell,
-    TableContainer,
-    TableHead,
-    TableRow,
-    Paper,
-    Checkbox,
-    Button,
-    CircularProgress,
-} from "@mui/material"
 import { Staff } from "@/types"
 import { Attendentionals } from "@/features"
 
@@ -126,7 +114,7 @@ const CreateAttendence: React.FC<CreateAttendenceProps> = ({ lessonId, students 
     if (loading && attendances.length === 0) {
         return (
             <div className="flex justify-center p-6">
-                <CircularProgress />
+                <div className="animate-spin h-5 w-5 border-2 border-blue-600 border-t-transparent rounded-full mx-auto"></div>
             </div>
         )
     }
@@ -138,72 +126,72 @@ const CreateAttendence: React.FC<CreateAttendenceProps> = ({ lessonId, students 
                 🧾 Dars davomat jadvali
             </h2>
 
-            <TableContainer component={Paper} className="shadow-md">
-                <Table>
-                    <TableHead>
-                        <TableRow className="bg-blue-600">
-                            <TableCell className="text-white font-semibold">#</TableCell>
-                            <TableCell className="text-white font-semibold">Ism familiya</TableCell>
-                            <TableCell className="text-white font-semibold">Telefon</TableCell>
-                            <TableCell className="text-white font-semibold">Email</TableCell>
-                            <TableCell className="text-white font-semibold">Kelgan</TableCell>
-                            <TableCell className="text-white font-semibold">Kelgan vaqti</TableCell>
-                            <TableCell className="text-white font-semibold">Status</TableCell>
-                        </TableRow>
-                    </TableHead>
-
-                    <TableBody>
+            <div className="overflow-x-auto bg-white shadow-md rounded-lg">
+                <table className="min-w-full text-left text-sm whitespace-nowrap">
+                    <thead className="bg-blue-600">
+                        <tr>
+                            <th className="px-4 py-3 text-white font-semibold">#</th>
+                            <th className="px-4 py-3 text-white font-semibold">Ism familiya</th>
+                            <th className="px-4 py-3 text-white font-semibold">Telefon</th>
+                            <th className="px-4 py-3 text-white font-semibold">Email</th>
+                            <th className="px-4 py-3 text-white font-semibold">Kelgan</th>
+                            <th className="px-4 py-3 text-white font-semibold">Kelgan vaqti</th>
+                            <th className="px-4 py-3 text-white font-semibold">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-200">
                         {attendances.length > 0 ? (
                             attendances.map((a, index) => (
-                                <TableRow key={a.id}>
-                                    <TableCell>{index + 1}</TableCell>
-                                    <TableCell>{a.studentName}</TableCell>
-                                    <TableCell>{a.studentPhone}</TableCell>
-                                    <TableCell>{a.studentEmail}</TableCell>
-                                    <TableCell>
-                                        <Checkbox
+                                <tr key={a.id} className="hover:bg-gray-50">
+                                    <td className="px-4 py-3">{index + 1}</td>
+                                    <td className="px-4 py-3">{a.studentName}</td>
+                                    <td className="px-4 py-3">{a.studentPhone}</td>
+                                    <td className="px-4 py-3">{a.studentEmail}</td>
+                                    <td className="px-4 py-3">
+                                        <input
+                                            type="checkbox"
                                             checked={a.kelgan || false}
                                             onChange={() => handleToggle(a.studentId)}
+                                            className="w-4 h-4 text-blue-600 rounded"
                                         />
-                                    </TableCell>
-                                    <TableCell>
+                                    </td>
+                                    <td className="px-4 py-3">
                                         {a.kelganVaqti
                                             ? new Date(a.kelganVaqti).toLocaleTimeString("uz-UZ")
                                             : "-"}
-                                    </TableCell>
-                                    <TableCell>
+                                    </td>
+                                    <td className="px-4 py-3">
                                         {a.isDeleted ? (
-                                            <span className="px-3 py-1 rounded bg-red-100 text-red-600 text-sm">
+                                            <span className="px-3 py-1 rounded-full bg-red-100 text-red-600 text-xs font-medium">
                                                 O‘chirilgan
                                             </span>
                                         ) : (
-                                            <span className="px-3 py-1 rounded bg-green-100 text-green-600 text-sm">
+                                            <span className="px-3 py-1 rounded-full bg-green-100 text-green-600 text-xs font-medium">
                                                 Faol
                                             </span>
                                         )}
-                                    </TableCell>
-                                </TableRow>
+                                    </td>
+                                </tr>
                             ))
                         ) : (
-                            <TableRow>
-                                <TableCell colSpan={7} align="center">
+                            <tr>
+                                <td colSpan={7} className="px-4 py-8 text-center text-gray-500">
                                     Davomat ma’lumotlari yo‘q
-                                </TableCell>
-                            </TableRow>
+                                </td>
+                            </tr>
                         )}
-                    </TableBody>
-                </Table>
-            </TableContainer>
+                    </tbody>
+                </table>
+            </div>
 
-            <div className="flex justify-end">
-                <Button
-                    variant="contained"
-                    color="primary"
+            <div className="flex justify-end mt-4">
+                <button
                     onClick={handleSubmit}
                     disabled={loading}
+                    className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-medium py-2 px-6 rounded-lg transition"
                 >
                     Saqlash
-                </Button>
+                </button>
             </div>
         </div>
     )

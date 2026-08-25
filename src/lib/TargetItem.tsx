@@ -1,10 +1,8 @@
-import {Person,Group,GroupAdd} from "@mui/icons-material"
- 
-const createTargetItem = () => {
+import { User, Users, UserPlus } from "lucide-react";const createTargetItem = () => {
     return (
         <div className="flex">
             <div>
-                <Person></Person>
+                <User />
             </div>
         </div>
     )

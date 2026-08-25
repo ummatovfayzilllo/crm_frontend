@@ -2,7 +2,6 @@
 
 import { useAllFetchedData } from '@/lib/ui.state'
 import { Staff } from '@/types'
-import { CircularProgress } from '@mui/material'
 import React, { useMemo } from 'react'
 
 interface TeacherParamType {
@@ -22,7 +21,7 @@ function TeacherPage({ params }: TeacherParamType) {
   if (loading) {
     return (
       <div className="flex justify-center items-center w-full h-screen">
-        <CircularProgress size={120} />
+        <div className="animate-spin h-5 w-5 border-2 border-blue-600 border-t-transparent rounded-full mx-auto" />
       </div>
     )
   }

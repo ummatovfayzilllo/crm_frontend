@@ -4,9 +4,7 @@ import React, { useEffect, useState } from 'react'
 import { Group, Lesson } from '@/types'
 import { Lessons, Staffs } from '@/features'
 import { useAllFetchedData } from '@/lib/ui.state'
-import { Button } from '@mui/material'
-
-interface CreateLessonProps {
+import { Button } from "@/components/ui/button";interface CreateLessonProps {
   group: Group
   setModal: React.Dispatch<React.SetStateAction<boolean>>
   setLessons: React.Dispatch<React.SetStateAction<Lesson[]>>
@@ -105,7 +103,7 @@ function CreateLesson({ props }: { props: CreateLessonProps }) {
     >
       <div className="flex justify-between items-center">
         <h2 className="text-xl font-semibold">🧑‍🏫 Yangi Dars Yaratish</h2>
-        <Button onClick={() => setModal(false)} color="error">x</Button>
+        <Button onClick={() => setModal(false)} variant="destructive">x</Button>
       </div>
 
       {/* Teacher select */}
