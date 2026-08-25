@@ -27,7 +27,7 @@ const menuItems: {
   { id: "students", label: "Talabalar", icon: <GraduationCap size={18} />, path: "/admin-panel/students" },
   { id: "groupes", label: "Guruhlar", icon: <Layers size={18} />, path: "/admin-panel/groupes" },
   { id: "courses", label: "Kurslar", icon: <BookOpen size={18} />, path: "/admin-panel/courses" },
-  { id: "lids", label: "Lids", icon: <ActivitySquare size={18} />, path: "/admin-panel/lids" },
+  { id: "lids", label: "Lids", icon: <ActivitySquare size={18} />, path: "/admin-panel/rooms" },
   { id: "statistika", label: "Statistika", icon: <BarChart2 size={18} />, path: "/admin-panel/statistika" },
 ]
 
