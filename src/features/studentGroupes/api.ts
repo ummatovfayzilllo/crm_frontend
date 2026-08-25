@@ -2,7 +2,7 @@ import api from "@/lib/axios"
 import { studentGroupresponseType,StudentGroup } from "./types"
 
 
-export const createStudentGroup = async  (payload : {studentId : string,groupId : string}) : Promise<StudentGroup> => {
+export const createStudentGroup = async  (payload : {studentId : string,groupId : string}) : Promise<typeof StudentGroup> => {
     const {data} = await api.post<studentGroupresponseType>("/student-groups/create",payload)
     return data.studentGroup
 }

@@ -13,6 +13,13 @@ interface ModalState {
     closeModal: () => void;
 }
 
+export const useModalStore = create<ModalState>((set) => ({
+    isOpen: false,
+    target: null,
+    openModal: (target) => set({ isOpen: true, target }),
+    closeModal: () => set({ isOpen: false, target: null }),
+}));
+
 // TargetFolderStore uchun tip va implementatsiya
 interface TargetFolderState {
     currentFolder: LeftTargetType | null;

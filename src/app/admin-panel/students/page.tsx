@@ -62,7 +62,7 @@ function StudentsPage() {
                   <tr
                     key={student.id}
                     className="border-t hover:bg-gray-50 transition cursor-pointer active:bg-amber-200"
-                    onClick={() => router.push(`/students/${student.id}`)}
+                    onClick={() => router.push(`/admin-panel/students/${student.id}`)}
 
                   >
                     <td className="py-3 px-4">{index + 1}</td>

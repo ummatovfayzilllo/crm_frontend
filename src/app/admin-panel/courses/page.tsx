@@ -178,7 +178,7 @@ function CoursesRender() {
                                         }}
                                         onClick={() => {
                                             setCourseId(course.id)
-                                            router.push(`/courses/${course.id}`)
+                                            router.push(`/admin-panel/courses/${course.id}`)
                                         }}
                                     >
                                         Ko'rish

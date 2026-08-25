@@ -53,14 +53,14 @@ export default function CoursePage({
 
     // 🚀 Guruhga o‘tish funksiyasi
     const handleViewGroup = (groupId: string) => {
-        router.push(`/groupes/${groupId}`)
+        router.push(`/admin-panel/groupes/${groupId}`)
     }
 
     return (
         <div className="p-6 space-y-6">
             <div className="mb-4">
                 <button
-                    onClick={() => router.push("/courses")}
+                    onClick={() => router.push("/admin-panel/courses")}
                     className="flex items-center gap-2 text-blue-600 hover:text-blue-800 transition text-lg font-medium"
                 >
                     <ArrowLeft className="w-6 h-6" />

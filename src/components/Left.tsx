@@ -23,12 +23,12 @@ const menuItems: {
   icon: React.ReactNode
   path: string
 }[] = [
-  { id: "teachers", label: "O‘qituvchilar", icon: <Users size={18} />, path: "/teachers" },
-  { id: "students", label: "Talabalar", icon: <GraduationCap size={18} />, path: "/students" },
-  { id: "groupes", label: "Guruhlar", icon: <Layers size={18} />, path: "/groupes" },
-  { id: "courses", label: "Kurslar", icon: <BookOpen size={18} />, path: "/courses" },
-  { id: "lids", label: "Lids", icon: <ActivitySquare size={18} />, path: "/lids" },
-  { id: "statistika", label: "Statistika", icon: <BarChart2 size={18} />, path: "/statistika" },
+  { id: "teachers", label: "O‘qituvchilar", icon: <Users size={18} />, path: "/admin-panel/teachers" },
+  { id: "students", label: "Talabalar", icon: <GraduationCap size={18} />, path: "/admin-panel/students" },
+  { id: "groupes", label: "Guruhlar", icon: <Layers size={18} />, path: "/admin-panel/groupes" },
+  { id: "courses", label: "Kurslar", icon: <BookOpen size={18} />, path: "/admin-panel/courses" },
+  { id: "lids", label: "Lids", icon: <ActivitySquare size={18} />, path: "/admin-panel/lids" },
+  { id: "statistika", label: "Statistika", icon: <BarChart2 size={18} />, path: "/admin-panel/statistika" },
 ]
 
 function Left() {

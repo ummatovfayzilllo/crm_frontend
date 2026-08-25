@@ -79,7 +79,7 @@ export default function LessonsRender({ params }: { params: Promise<{ groupid: s
       {/* Header */}
       <div className="mb-4 flex justify-between items-center">
         <button
-          onClick={() => router.push(`/groupes/${groupid}`)}
+          onClick={() => router.push(`/admin-panel/groupes/${groupid}`)}
           className="flex items-center gap-2 text-blue-600 hover:text-blue-800 transition text-lg font-medium"
         >
           <ArrowLeft className="w-6 h-6" />
@@ -117,7 +117,7 @@ export default function LessonsRender({ params }: { params: Promise<{ groupid: s
                   className={`border-t hover:bg-blue-50 transition cursor-pointer ${
                     lesson.isDeleted ? "opacity-60" : ""
                   }`}
-                  onClick={() => router.push(`lessons/${lesson.id}`)}
+                  onClick={() => router.push(`/admin-panel/groupes/${groupid}/lessons/${lesson.id}`)}
                 >
                   <td className="px-4 py-2">{lesson.lessonNumber}</td>
                   <td className="px-4 py-2">

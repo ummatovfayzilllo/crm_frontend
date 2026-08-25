@@ -44,7 +44,7 @@ function GroupesRender() {
     const viewGroup = (groupId: string) => {
         setGroupId(groupId)
         setLessonId(null)
-        router.push(`/groupes/${groupId}`)
+        router.push(`/admin-panel/groupes/${groupId}`)
     }
 
     if (loading) {

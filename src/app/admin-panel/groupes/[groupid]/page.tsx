@@ -40,7 +40,7 @@ export default function GroupeRender({ params }: { params: Promise<{ groupid: st
         <div className="flex flex-col justify-center p-4">
             <div className="mb-4">
                 <button
-                    onClick={() => router.push(`/groupes`)}
+                    onClick={() => router.push(`/admin-panel/groupes`)}
                     className="flex items-center gap-2 text-blue-600 hover:text-blue-800 transition text-lg font-medium"
                 >
                     <ArrowLeft className="w-6 h-6" />
@@ -99,7 +99,7 @@ export default function GroupeRender({ params }: { params: Promise<{ groupid: st
                     </div>
                     <div className="">
                         <Button onClick={() => {
-                            router.push(`${groupid}/lessons`)
+                            router.push(`/admin-panel/groupes/${groupid}/lessons`)
                         }}>Lessons</Button>
                     </div>
                 </div>

@@ -61,7 +61,7 @@ function LidsPage() {
             <Card
               key={room.id}
               className="shadow-lg hover:shadow-xl transition border border-gray-200 cursor-pointer"
-              onClick={() => router.push(`lids/${room.id}`)}
+              onClick={() => router.push(`/admin-panel/lids/${room.id}`)}
             >
               <CardHeader className="flex items-center justify-between">
                 <CardTitle className="text-lg font-semibold">
