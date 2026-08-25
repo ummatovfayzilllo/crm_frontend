@@ -1,26 +1,98 @@
 "use client"
 
-import React from "react"
+import React, { useState, useEffect } from "react"
 import { cn } from "@/lib/utils"
-import { UserCircle2 } from "lucide-react"
-import { ThemeToggle } from "./ThemeToggle"
+import { UserCircle2, Moon, Sun, LogOut, User, Menu, X } from "lucide-react"
+import { useTheme } from "next-themes"
+import Left from "./Left"
 
 function Header() {
+  const [dropdownOpen, setDropdownOpen] = useState(false)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const { theme, setTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => setMounted(true), [])
+
   return (
     <header
       className={cn(
-        "w-full h-16 px-6 flex items-center justify-between",
-        "bg-white dark:bg-gray-800 shadow-md border-b dark:border-gray-700"
+        "w-full h-16 px-4 sm:px-6 flex items-center justify-between",
+        "bg-white dark:bg-transparent dark:backdrop-blur-md shadow-md border-b dark:border-gray-700 relative z-50"
       )}
     >
-      <h1 className="text-xl font-semibold text-gray-800 dark:text-white">
-        🎓 EduCenter Panel
-      </h1>
-
-      <div className="flex items-center gap-4">
-        <ThemeToggle />
-        <UserCircle2 className="w-6 h-6 text-gray-600 dark:text-gray-300" />
+      <div className="flex items-center gap-3">
+        <button
+          onClick={() => setMobileMenuOpen(true)}
+          className="md:hidden p-2 rounded-md hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
+        >
+          <Menu className="w-6 h-6 text-gray-700 dark:text-gray-200" />
+        </button>
+        <h1 className="text-lg sm:text-xl font-semibold text-gray-800 dark:text-white">
+          🎓 <span className="hidden sm:inline">EduCenter Panel</span>
+          <span className="sm:hidden">EduCenter</span>
+        </h1>
       </div>
+
+      <div className="flex items-center gap-2 sm:gap-4 relative">
+        <button 
+          onClick={() => setDropdownOpen(!dropdownOpen)}
+          className="flex items-center gap-2 p-2 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
+        >
+          <UserCircle2 className="w-6 h-6 sm:w-7 sm:h-7 text-gray-600 dark:text-gray-200" />
+        </button>
+
+        {dropdownOpen && (
+          <div className="absolute top-12 right-0 w-48 bg-white dark:bg-gray-800/90 dark:backdrop-blur-md rounded-md shadow-lg border border-gray-200 dark:border-gray-700 py-2 flex flex-col gap-1 overflow-hidden z-50">
+            <button 
+              onClick={() => setDropdownOpen(false)}
+              className="w-full flex items-center gap-3 px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+            >
+              <User className="w-4 h-4" /> Profile
+            </button>
+            <button 
+              onClick={() => {
+                setTheme(theme === 'dark' ? 'light' : 'dark')
+                setDropdownOpen(false)
+              }}
+              className="w-full flex items-center gap-3 px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+            >
+              {mounted && theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />} 
+              {mounted && theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+            </button>
+            <button 
+              onClick={() => setDropdownOpen(false)}
+              className="w-full flex items-center gap-3 px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+            >
+              <LogOut className="w-4 h-4" /> Exit
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-[60] md:hidden flex">
+          <div 
+            className="fixed inset-0 bg-black/50 transition-opacity"
+            onClick={() => setMobileMenuOpen(false)}
+          ></div>
+          <div className="relative w-64 bg-violet-400 dark:bg-gray-900 shadow-xl flex flex-col h-full z-10 p-4 transform transition-transform">
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="text-xl font-bold text-white">Menu</h2>
+              <button 
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-2 text-white/80 hover:text-white rounded-md hover:bg-white/10"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto" onClick={() => setMobileMenuOpen(false)}>
+              <Left />
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   )
 }

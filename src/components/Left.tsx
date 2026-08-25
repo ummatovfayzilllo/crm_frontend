@@ -53,8 +53,8 @@ function Left() {
             className={cn(
               "flex items-center gap-2 w-full px-3 py-2 rounded-xl text-sm font-medium transition-colors",
               active
-                ? "bg-violet-600 text-white"
-                : "text-gray-800 hover:bg-violet-200"
+                ? "bg-violet-600 text-white shadow-md dark:bg-violet-600/80"
+                : "text-gray-800 hover:bg-violet-200 dark:text-gray-200 dark:hover:bg-white/10"
             )}
           >
             {item.icon}
