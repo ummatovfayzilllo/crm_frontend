@@ -76,25 +76,34 @@ function Header() {
         )}
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer (z-[9999] mutlaq yuqori qatlam va silliq Slide-In animatsiyasi) */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-[60] md:hidden flex">
+        <div className="fixed inset-0 z-[9999] md:hidden flex">
+          {/* Backdrop qoraytirmasi */}
           <div 
-            className="fixed inset-0 bg-black/50 transition-opacity"
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 animate-in fade-in"
             onClick={() => setMobileMenuOpen(false)}
-          ></div>
-          <div className="relative w-72 bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border-r border-gray-200 dark:border-slate-800 shadow-2xl flex flex-col h-full z-10 p-5 transform transition-transform">
-            <div className="flex items-center justify-between mb-6 pb-3 border-b border-gray-100 dark:border-slate-800">
-              <h2 className="text-lg font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
-                🎓 <span>EduCenter</span>
-              </h2>
+          />
+
+          {/* Drawer Content with Slide-in Animation */}
+          <div className="relative w-80 max-w-[85vw] bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border-r border-gray-200 dark:border-slate-800 shadow-2xl flex flex-col h-full z-10 p-5 transform transition-transform duration-300 ease-out animate-in slide-in-from-left">
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-100 dark:border-slate-800">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-sm shadow-md shadow-indigo-500/30">
+                  🎓
+                </div>
+                <h2 className="text-lg font-extrabold text-gray-900 dark:text-white tracking-tight">
+                  EduCenter
+                </h2>
+              </div>
               <button 
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-1.5 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white rounded-xl hover:bg-gray-100 dark:hover:bg-slate-800 transition"
+                className="p-2 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white rounded-xl hover:bg-gray-100 dark:hover:bg-slate-800 transition active:scale-95"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
+
             <div className="flex-1 overflow-y-auto" onClick={() => setMobileMenuOpen(false)}>
               <Left />
             </div>
