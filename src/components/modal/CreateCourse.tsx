@@ -1,236 +1,555 @@
 "use client"
 
-import React, { useEffect, useState } from "react"
-import { Courses, Rooms } from "@/features"
-import { Room } from "@/features/roms"
-import { X } from "lucide-react"
+import React, { useState, useRef, useEffect } from "react"
+import { Courses } from "@/features"
 import { Course } from "@/types"
+import { fileService } from "@/lib/fileService"
+import {
+  X,
+  Upload,
+  Image as ImageIcon,
+  Check,
+  AlertCircle,
+  Loader2,
+  BookOpen,
+  Calendar,
+  Clock,
+  DollarSign,
+  Trash2,
+} from "lucide-react"
 
-const weekDays = [
-  { id: 1, name: "Dushanba" },
-  { id: 2, name: "Seshanba" },
-  { id: 3, name: "Chorshanba" },
-  { id: 4, name: "Payshanba" },
-  { id: 5, name: "Juma" },
-  { id: 6, name: "Shanba" },
-  { id: 0, name: "Yakshanba" },
+const weekDaysList = [
+  { id: 1, name: "Dushanba", short: "Dush" },
+  { id: 2, name: "Seshanba", short: "Sesh" },
+  { id: 3, name: "Chorshanba", short: "Chor" },
+  { id: 4, name: "Payshanba", short: "Pay" },
+  { id: 5, name: "Juma", short: "Jum" },
+  { id: 6, name: "Shanba", short: "Shan" },
+  { id: 0, name: "Yakshanba", short: "Yak" },
 ]
 
 type CreateCourseProps = {
-  setModal: React.Dispatch<React.SetStateAction<boolean>>;
-  setCourses : React.Dispatch<React.SetStateAction<Course[]>>
-};
+  setModal: React.Dispatch<React.SetStateAction<boolean>>
+  setCourses: React.Dispatch<React.SetStateAction<Course[]>>
+}
 
-function CreateCourse({ setModal ,setCourses}: CreateCourseProps) {
-
-  const [rooms, setRooms] = useState<Room[]>([])
+export default function CreateCourse({ setModal, setCourses }: CreateCourseProps) {
   const [form, setForm] = useState({
     name: "",
     price: "",
-    durationMont: "",
-    weekDays: [] as number[],
-    durationMinut: "",
-    published: false,
+    durationMont: "4",
+    durationMinut: "90",
+    weekDays: [1, 3, 5] as number[],
+    published: true,
   })
-  const [image, setImage] = useState<File | null>(null)
+
+  const [imageFile, setImageFile] = useState<File | null>(null)
+  const [imagePreview, setImagePreview] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
-  const [errors, setErrors] = useState<any>({})
+  const [uploadStatus, setUploadStatus] = useState<string | null>(null)
+  const [errors, setErrors] = useState<{ [key: string]: string }>({})
 
+  const fileInputRef = useRef<HTMLInputElement>(null)
+
+  // Handle local image preview
   useEffect(() => {
-    Rooms.getAllRooms().then(setRooms).catch(console.error)
-  }, [])
+    if (!imageFile) {
+      setImagePreview(null)
+      return
+    }
+    const objectUrl = URL.createObjectURL(imageFile)
+    setImagePreview(objectUrl)
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value, type, checked } = e.target
+    return () => {
+      URL.revokeObjectURL(objectUrl)
+    }
+  }, [imageFile])
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => {
+    const { name, value, type } = e.target
+    const checked = (e.target as HTMLInputElement).checked
     setForm((prev) => ({
       ...prev,
       [name]: type === "checkbox" ? checked : value,
     }))
+
+    if (errors[name]) {
+      setErrors((prev) => {
+        const next = { ...prev }
+        delete next[name]
+        return next
+      })
+    }
   }
 
   const toggleDay = (id: number) => {
-    setForm((prev) => ({
-      ...prev,
-      weekDays: prev.weekDays.includes(id)
+    setForm((prev) => {
+      const exists = prev.weekDays.includes(id)
+      const updatedDays = exists
         ? prev.weekDays.filter((d) => d !== id)
-        : [...prev.weekDays, id],
-    }))
+        : [...prev.weekDays, id]
+      return {
+        ...prev,
+        weekDays: updatedDays,
+      }
+    })
+
+    if (errors.weekDays) {
+      setErrors((prev) => {
+        const next = { ...prev }
+        delete next.weekDays
+        return next
+      })
+    }
+  }
+
+  const handleSelectPredefinedDays = (type: "odd" | "even" | "all") => {
+    if (type === "odd") {
+      setForm((prev) => ({ ...prev, weekDays: [1, 3, 5] }))
+    } else if (type === "even") {
+      setForm((prev) => ({ ...prev, weekDays: [2, 4, 6] }))
+    } else if (type === "all") {
+      setForm((prev) => ({ ...prev, weekDays: [1, 2, 3, 4, 5, 6] }))
+    }
+  }
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (file) {
+      setImageFile(file)
+    }
+  }
+
+  const handleRemoveImage = () => {
+    setImageFile(null)
+    setImagePreview(null)
+    if (fileInputRef.current) {
+      fileInputRef.current.value = ""
+    }
   }
 
   const validateForm = () => {
-    const newErrors: any = {}
+    const newErrors: { [key: string]: string } = {}
 
-    if (!form.name) newErrors.name = "Kurs nomini kiriting."
-    if (!form.price || isNaN(+form.price)) newErrors.price = "To‘g‘ri narxni kiriting."
-    if (!form.durationMont || isNaN(+form.durationMont)) newErrors.durationMont = "Davomiylikni kiriting."
-    if (!form.durationMinut || isNaN(+form.durationMinut)) newErrors.durationMinut = "Dars davomiyligini kiriting."
-    if (form.weekDays.length === 0) newErrors.weekDays = "Hafta kunlarini tanlang."
+    if (!form.name.trim()) {
+      newErrors.name = "Kurs nomini kiriting"
+    } else if (form.name.trim().length < 2) {
+      newErrors.name = "Kurs nomi kamida 2 ta belgidan iborat bo'lishi kerak"
+    }
+
+    if (!form.price || isNaN(+form.price) || +form.price <= 0) {
+      newErrors.price = "Kurs narxini to'g'ri kiriting"
+    }
+
+    if (!form.durationMont || isNaN(+form.durationMont) || +form.durationMont <= 0) {
+      newErrors.durationMont = "Kurs davomiyligini (oy) kiriting"
+    }
+
+    if (!form.durationMinut || isNaN(+form.durationMinut) || +form.durationMinut <= 0) {
+      newErrors.durationMinut = "Dars davomiyligini (minut) kiriting"
+    }
+
+    if (form.weekDays.length === 0) {
+      newErrors.weekDays = "Kamida bitta hafta kunini tanlang"
+    }
 
     return newErrors
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-
-    // Reset previous errors
     setErrors({})
 
-    const newErrors = validateForm()
-
-    // If there are validation errors, don't submit the form
-    if (Object.keys(newErrors).length > 0) {
-      setErrors(newErrors)
+    const validationErrors = validateForm()
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors)
       return
     }
 
     setLoading(true)
+    let uploadedFileName: string | null = null
+
     try {
-      const dto = {
-        ...form,
-        price: +form.price,
-        durationMont: +form.durationMont,
-        durationMinut: +form.durationMinut,
+      // 1. Agar rasm tanlangan bo'lsa, avval Telegram DB Sync FileService ga yuklaymiz
+      if (imageFile) {
+        setUploadStatus("Rasm serverga yuklanmoqda...")
+        uploadedFileName = await fileService.uploadFile(imageFile)
       }
-      const res = await Courses.coursesApi.create(dto, image || undefined)
-      alert("✅ Kurs yaratildi!")
-      setCourses(prev => {
-        let old = [...prev]
-        old.push(res.course)
-        return old
-      })
+
+      // 2. Kurs ma'lumotlarini JSON formatida CRM API ga yuboramiz
+      setUploadStatus("Kurs ma'lumotlari saqlanmoqda...")
+      const dto = {
+        name: form.name.trim(),
+        price: Number(form.price),
+        durationMont: Number(form.durationMont),
+        monthlyDuration: Number(form.durationMont),
+        durationMinut: Number(form.durationMinut),
+        lessonDuration: Number(form.durationMinut),
+        weekDays: form.weekDays,
+        lessonInWeek: form.weekDays.length,
+        published: form.published,
+        image: uploadedFileName || "",
+      }
+
+      const res = await Courses.coursesApi.create(dto)
+
+      if (res && res.course) {
+        setCourses((prev) => [...prev, res.course])
+      }
+
       setModal(false)
-    } catch (err) {
-      alert("❌ Xatolik: qayta urinib ko‘ring")
-      console.error(err)
+    } catch (err: any) {
+      console.error("Kurs yaratishda xatolik:", err)
+
+      // 3. GC Rollback: Agar rasm yuklangan bo'lsa-yu, kurs yaratishda xato bo'lsa, yuklangan rasmni tozalaymiz
+      if (uploadedFileName) {
+        console.warn("GC Rollback: Yuklangan rasmni o'chirish...", uploadedFileName)
+        try {
+          await fileService.deleteFile(uploadedFileName)
+        } catch (delError) {
+          console.error("Rollback fayl o'chirishda xatolik:", delError)
+        }
+      }
+
+      const errorMessage =
+        err?.response?.data?.message ||
+        err?.message ||
+        "Kurs yaratishda xatolik yuz berdi. Iltimos qayta urinib ko'ring."
+      alert("❌ " + errorMessage)
     } finally {
       setLoading(false)
+      setUploadStatus(null)
     }
   }
 
   return (
-    <div className="fixed top-0 right-0 h-screen w-[35%] bg-white dark:bg-slate-900/80 dark:backdrop-blur-md shadow-2xl border-l border-gray-200 dark:border-slate-700/50 flex flex-col overflow-y-auto">
-      {/* Header */}
-      <div className="flex items-center justify-between px-6 py-4 border-b bg-gray-50 dark:bg-slate-800/60">
-        <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100">📘 Yangi kurs</h2>
-        <button onClick={() => setModal(false)} className="p-2 hover:bg-gray-200 dark:bg-slate-700/80 rounded-full">
-          <X size={20} />
-        </button>
-      </div>
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-md overflow-y-auto animate-fade-in"
+      onClick={(e) => {
+        if (e.target === e.currentTarget && !loading) {
+          setModal(false)
+        }
+      }}
+    >
+      <div className="relative w-full max-w-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-gray-100 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden my-8 flex flex-col max-h-[90vh]">
+        {/* Ambient glow decoration */}
+        <div className="absolute -top-24 -right-24 w-56 h-56 bg-indigo-500/10 dark:bg-indigo-500/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 w-56 h-56 bg-blue-500/10 dark:bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
 
-      {/* Form */}
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4 p-6 text-sm text-gray-700 dark:text-gray-200">
-        <Input
-          name="name"
-          label="Kurs nomi"
-          placeholder="Masalan: Frontend"
-          value={form.name}
-          onChange={handleChange}
-          error={errors.name}
-        />
-        <Input
-          name="price"
-          label="Narxi (so‘m)"
-          type="number"
-          placeholder="150000"
-          value={form.price}
-          onChange={handleChange}
-          error={errors.price}
-        />
-        <Input
-          name="durationMont"
-          label="Davomiyligi (oy)"
-          type="number"
-          placeholder="4"
-          value={form.durationMont}
-          onChange={handleChange}
-          error={errors.durationMont}
-        />
-
-        {/* Haftalik kunlar */}
-        <div>
-          <label className="block font-medium mb-1">Hafta kunlari</label>
-          <div className="grid grid-cols-2 gap-2">
-            {weekDays.map((d) => (
-              <label
-                key={d.id}
-                className={`flex items-center gap-2 px-3 py-2 border rounded-lg cursor-pointer ${
-                  form.weekDays.includes(d.id)
-                    ? "bg-blue-50 border-blue-500 text-blue-600"
-                    : "hover:bg-gray-100 dark:bg-slate-800/80"
-                }`}
-              >
-                <input
-                  type="checkbox"
-                  checked={form.weekDays.includes(d.id)}
-                  onChange={() => toggleDay(d.id)}
-                />
-                {d.name}
-              </label>
-            ))}
+        {/* Modal Header */}
+        <div className="relative flex items-center justify-between px-6 py-5 border-b border-gray-100 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-800/40 backdrop-blur-sm">
+          <div className="flex items-center gap-3">
+            <div className="p-2.5 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-2xl border border-indigo-100 dark:border-indigo-500/20">
+              <BookOpen size={22} />
+            </div>
+            <div>
+              <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 tracking-tight">
+                Yangi Kurs Yaratish
+              </h2>
+              <p className="text-xs text-gray-500 dark:text-gray-400">
+                O'quv dasturi va uning parametrlarini sozlang
+              </p>
+            </div>
           </div>
-          {errors.weekDays && <span className="text-red-500 text-xs">{errors.weekDays}</span>}
+          <button
+            onClick={() => !loading && setModal(false)}
+            disabled={loading}
+            className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-full transition-colors"
+          >
+            <X size={20} />
+          </button>
         </div>
 
-        <Input
-          name="durationMinut"
-          label="Dars davomiyligi (minut)"
-          type="number"
-          placeholder="90"
-          value={form.durationMinut}
-          onChange={handleChange}
-          error={errors.durationMinut}
-        />
+        {/* Modal Body */}
+        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-5">
+          {/* Image Upload Box */}
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-2">
+              Kurs Rasmi / Banneri
+            </label>
+            <input
+              type="file"
+              ref={fileInputRef}
+              accept="image/*"
+              onChange={handleFileChange}
+              className="hidden"
+            />
 
-        <div className="flex items-center gap-2">
-          <input
-            type="checkbox"
-            name="published"
-            checked={form.published}
-            onChange={handleChange}
-          />
-          <span>Kursni e’lon qilish</span>
+            {imagePreview ? (
+              <div className="relative group rounded-2xl overflow-hidden border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/50 h-44 flex items-center justify-center">
+                <img
+                  src={imagePreview}
+                  alt="Kurs rasmi"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="px-3 py-1.5 bg-white/90 dark:bg-slate-900/90 text-gray-800 dark:text-gray-100 text-xs font-medium rounded-xl shadow backdrop-blur-sm hover:bg-white"
+                  >
+                    O'zgartirish
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleRemoveImage}
+                    className="p-2 bg-red-500/90 hover:bg-red-600 text-white rounded-xl shadow backdrop-blur-sm"
+                  >
+                    <Trash2 size={16} />
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div
+                onClick={() => fileInputRef.current?.click()}
+                className="border-2 border-dashed border-gray-200 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 rounded-2xl p-6 text-center cursor-pointer bg-gray-50/50 dark:bg-slate-800/30 transition-all group"
+              >
+                <div className="w-12 h-12 mx-auto mb-2 rounded-2xl bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <Upload size={22} />
+                </div>
+                <p className="text-sm font-semibold text-gray-800 dark:text-gray-200">
+                  Rasm yuklash uchun bosing
+                </p>
+                <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">
+                  PNG, JPG, WEBP formatlari qo'llab-quvvatlanadi
+                </p>
+              </div>
+            )}
+          </div>
+
+          {/* Kurs Nomi */}
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-1.5">
+              Kurs Nomi <span className="text-red-500">*</span>
+            </label>
+            <div className="relative">
+              <input
+                type="text"
+                name="name"
+                value={form.name}
+                onChange={handleChange}
+                placeholder="Masalan: Fullstack Web Dasturlash"
+                className={`w-full px-4 py-3 bg-gray-50/80 dark:bg-slate-800/60 border rounded-2xl text-gray-900 dark:text-gray-100 placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all ${
+                  errors.name ? "border-red-500" : "border-gray-200 dark:border-slate-700"
+                }`}
+              />
+            </div>
+            {errors.name && (
+              <p className="flex items-center gap-1 text-xs text-red-500 mt-1.5">
+                <AlertCircle size={13} />
+                {errors.name}
+              </p>
+            )}
+          </div>
+
+          {/* 2-Column Grid: Narxi & Davomiyligi */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Narxi */}
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-1.5">
+                Oylik Narxi (so'm) <span className="text-red-500">*</span>
+              </label>
+              <div className="relative">
+                <input
+                  type="number"
+                  name="price"
+                  value={form.price}
+                  onChange={handleChange}
+                  placeholder="800000"
+                  min="0"
+                  className={`w-full pl-4 pr-12 py-3 bg-gray-50/80 dark:bg-slate-800/60 border rounded-2xl text-gray-900 dark:text-gray-100 placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all ${
+                    errors.price ? "border-red-500" : "border-gray-200 dark:border-slate-700"
+                  }`}
+                />
+                <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-400">
+                  UZS
+                </span>
+              </div>
+              {errors.price && (
+                <p className="flex items-center gap-1 text-xs text-red-500 mt-1.5">
+                  <AlertCircle size={13} />
+                  {errors.price}
+                </p>
+              )}
+            </div>
+
+            {/* Kurs davomiyligi (oy) */}
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-1.5">
+                Davomiyligi (oy) <span className="text-red-500">*</span>
+              </label>
+              <div className="relative">
+                <input
+                  type="number"
+                  name="durationMont"
+                  value={form.durationMont}
+                  onChange={handleChange}
+                  placeholder="4"
+                  min="1"
+                  className={`w-full pl-4 pr-10 py-3 bg-gray-50/80 dark:bg-slate-800/60 border rounded-2xl text-gray-900 dark:text-gray-100 placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all ${
+                    errors.durationMont ? "border-red-500" : "border-gray-200 dark:border-slate-700"
+                  }`}
+                />
+                <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-400">
+                  oy
+                </span>
+              </div>
+              {errors.durationMont && (
+                <p className="flex items-center gap-1 text-xs text-red-500 mt-1.5">
+                  <AlertCircle size={13} />
+                  {errors.durationMont}
+                </p>
+              )}
+            </div>
+          </div>
+
+          {/* Dars davomiyligi (minut) */}
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-1.5">
+              Har bir dars davomiyligi (daqiqa) <span className="text-red-500">*</span>
+            </label>
+            <div className="relative">
+              <input
+                type="number"
+                name="durationMinut"
+                value={form.durationMinut}
+                onChange={handleChange}
+                placeholder="90"
+                step="5"
+                min="10"
+                className={`w-full pl-4 pr-16 py-3 bg-gray-50/80 dark:bg-slate-800/60 border rounded-2xl text-gray-900 dark:text-gray-100 placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all ${
+                  errors.durationMinut ? "border-red-500" : "border-gray-200 dark:border-slate-700"
+                }`}
+              />
+              <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-400">
+                daqiqa
+              </span>
+            </div>
+            {errors.durationMinut && (
+              <p className="flex items-center gap-1 text-xs text-red-500 mt-1.5">
+                <AlertCircle size={13} />
+                {errors.durationMinut}
+              </p>
+            )}
+          </div>
+
+          {/* Hafta Kunlari */}
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-300">
+                Dars Kunlari (Haftada {form.weekDays.length} kun) <span className="text-red-500">*</span>
+              </label>
+              <div className="flex gap-1.5 text-xs">
+                <button
+                  type="button"
+                  onClick={() => handleSelectPredefinedDays("odd")}
+                  className="px-2 py-0.5 rounded-lg bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-gray-300 hover:bg-indigo-50 hover:text-indigo-600 transition"
+                >
+                  Toq
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectPredefinedDays("even")}
+                  className="px-2 py-0.5 rounded-lg bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-gray-300 hover:bg-indigo-50 hover:text-indigo-600 transition"
+                >
+                  Juft
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectPredefinedDays("all")}
+                  className="px-2 py-0.5 rounded-lg bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-gray-300 hover:bg-indigo-50 hover:text-indigo-600 transition"
+                >
+                  Har kuni
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {weekDaysList.map((day) => {
+                const isSelected = form.weekDays.includes(day.id)
+                return (
+                  <button
+                    key={day.id}
+                    type="button"
+                    onClick={() => toggleDay(day.id)}
+                    className={`flex items-center justify-between px-3.5 py-2.5 rounded-2xl border text-xs font-semibold transition-all ${
+                      isSelected
+                        ? "bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-200 dark:shadow-none"
+                        : "bg-gray-50/80 dark:bg-slate-800/60 border-gray-200 dark:border-slate-700 text-gray-700 dark:text-gray-300 hover:border-indigo-300 dark:hover:border-slate-600"
+                    }`}
+                  >
+                    <span>{day.name}</span>
+                    {isSelected && <Check size={14} className="stroke-[3]" />}
+                  </button>
+                )
+              })}
+            </div>
+            {errors.weekDays && (
+              <p className="flex items-center gap-1 text-xs text-red-500 mt-1.5">
+                <AlertCircle size={13} />
+                {errors.weekDays}
+              </p>
+            )}
+          </div>
+
+          {/* Published Toggle */}
+          <div className="flex items-center justify-between p-4 rounded-2xl bg-gray-50/80 dark:bg-slate-800/50 border border-gray-200 dark:border-slate-700">
+            <div>
+              <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">
+                Kursni e'lon qilish (Faol)
+              </p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                Kurs saytda va guruhlar ro'yxatida faol sifatida ko'rsatiladi
+              </p>
+            </div>
+            <label className="relative inline-flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                name="published"
+                checked={form.published}
+                onChange={handleChange}
+                className="sr-only peer"
+              />
+              <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+            </label>
+          </div>
+        </form>
+
+        {/* Modal Footer */}
+        <div className="relative flex items-center justify-end gap-3 px-6 py-4 border-t border-gray-100 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-800/40 backdrop-blur-sm">
+          {uploadStatus && (
+            <span className="mr-auto text-xs text-indigo-600 dark:text-indigo-400 font-medium flex items-center gap-1.5 animate-pulse">
+              <Loader2 size={14} className="animate-spin" />
+              {uploadStatus}
+            </span>
+          )}
+          <button
+            type="button"
+            disabled={loading}
+            onClick={() => setModal(false)}
+            className="px-5 py-2.5 rounded-2xl border border-gray-200 dark:border-slate-700 text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
+          >
+            Bekor qilish
+          </button>
+          <button
+            type="button"
+            disabled={loading}
+            onClick={handleSubmit}
+            className="flex items-center justify-center gap-2 px-6 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-lg shadow-indigo-500/25 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            {loading ? (
+              <>
+                <Loader2 size={16} className="animate-spin" />
+                <span>Yaratilmoqda...</span>
+              </>
+            ) : (
+              <span>Kursni Yaratish</span>
+            )}
+          </button>
         </div>
-
-        <div>
-          <label className="block font-medium mb-1">Kurs rasmi</label>
-          <input
-            type="file"
-            accept="image/*"
-            onChange={(e) => setImage(e.target.files?.[0] || null)}
-            className="w-full text-sm text-gray-600 dark:text-gray-300 file:py-2 file:px-4 file:rounded-md file:border-0 file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
-          />
-        </div>
-
-        <button
-          type="submit"
-          disabled={loading}
-          className={`py-3 mt-3 rounded-lg text-white font-semibold transition ${
-            loading ? "bg-blue-400" : "bg-blue-600 hover:bg-blue-700 shadow"
-          }`}
-        >
-          {loading ? "⏳ Yaratilmoqda..." : "Yaratish"}
-        </button>
-      </form>
-    </div>
-  )
-}
-
-export default CreateCourse
-
-// Reusable Input
-function Input({
-  label,
-  error,
-  ...props
-}: React.InputHTMLAttributes<HTMLInputElement> & { label: string; error?: string }) {
-  return (
-    <div>
-      <label className="block font-medium mb-1">{label}</label>
-      <input
-        {...props}
-        className={`w-full py-2.5 px-4 border rounded-lg focus:ring-2 focus:ring-blue-400 focus:border-blue-400 outline-none ${error ? "border-red-500" : ""}`}
-      />
-      {error && <span className="text-red-500 text-xs">{error}</span>}
+      </div>
     </div>
   )
 }

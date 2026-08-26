@@ -1,19 +1,54 @@
 "use client"
 import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { ActivitySquare, LogIn, UserPlus } from 'lucide-react'
+import { ActivitySquare, LogIn, UserPlus, Eye, EyeOff } from 'lucide-react'
 import Link from 'next/link'
 
 export default function SignPage() {
   const [isLogin, setIsLogin] = useState(true)
   const router = useRouter()
 
-  const handleSubmit = (e: React.FormEvent) => {
+  
+  const [emailOrPhone, setEmailOrPhone] = useState("")
+  const [password, setPassword] = useState("")
+  const [showPassword, setShowPassword] = useState(false)
+  const [errorMsg, setErrorMsg] = useState("")
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    // TODO: Haqiqiy API authorization logikasi bu yerda yoziladi
-    // Token olingach (masalan localstorage'ga yozib):
-    router.push('/admin-panel')
+    setErrorMsg("")
+    try {
+      if (isLogin) {
+        // Login qismi
+        const res = await fetch("http://localhost:15976/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: emailOrPhone, password })
+        })
+        const data = await res.json()
+
+        if (!res.ok) {
+           setErrorMsg(data.message || "Tizimga kirishda xatolik yuz berdi")
+           return
+        }
+        
+        // Tokenni saqlash (axios 'access_token' ni o'qiydi)
+        const token = data.accessToken || data.token || (data.data && data.data.accessToken)
+        if (token) {
+          localStorage.setItem("access_token", token)
+          router.push('/admin-panel')
+        } else {
+          setErrorMsg("Server tokenni qaytarmadi!")
+        }
+      } else {
+        // Hozircha faqat Login ni to'liq uladik. Ro'yxatdan o'tish uchun:
+        alert("Ro'yxatdan o'tish hozircha API'ga ulanmagan.")
+      }
+    } catch (err) {
+      setErrorMsg("Internet yoki Server bilan aloqa yo'q")
+    }
   }
+
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4 relative">
@@ -57,7 +92,7 @@ export default function SignPage() {
               <label className="block text-sm font-medium text-gray-700 mb-1">Telefon raqam yoki Email</label>
               <input 
                 type="text" 
-                placeholder="+998 90 123 45 67" 
+                placeholder="Email yoki Telefon" value={emailOrPhone} onChange={(e)=>setEmailOrPhone(e.target.value)} 
                 className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-violet-500 outline-none transition-all"
                 required
               />
@@ -67,14 +102,16 @@ export default function SignPage() {
               <label className="block text-sm font-medium text-gray-700 mb-1">Parol</label>
               <input 
                 type="password" 
-                placeholder="********" 
+                placeholder="********" value={password} onChange={(e)=>setPassword(e.target.value)} 
                 className="w-full px-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-violet-500 outline-none transition-all"
                 required
               />
             </div>
 
+            
+            {errorMsg && <p className="text-red-500 text-sm text-center font-medium">{errorMsg}</p>}
             <button 
-              type="submit"
+
               className="mt-4 w-full flex items-center justify-center gap-2 bg-violet-600 hover:bg-violet-700 text-white font-medium py-3 rounded-xl shadow-md shadow-violet-200 transition-all hover:-translate-y-0.5"
             >
               {isLogin ? <><LogIn size={18} /> Kirish</> : <><UserPlus size={18} /> Ro'yxatdan o'tish</>}

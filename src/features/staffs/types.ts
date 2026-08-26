@@ -2,14 +2,17 @@
 export interface UserType {
   id: string
   fullName: string
-  firstName : string
-  lastName : string
+  firstName?: string
+  lastName?: string
+  father?: string
   email: string
   phone: string
   image: string | null
   birthDay: string
   isDeleted: boolean
 }
+
+
 
 // Staff model (asosiy)
 export interface StaffType {

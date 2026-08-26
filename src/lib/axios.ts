@@ -16,7 +16,7 @@ function createAPI(): AxiosInstance {
   // Request interceptor: attach token if exists
   instance.interceptors.request.use((config) => {
     try {
-      const raw = typeof window !== 'undefined' ? localStorage.getItem('accessToken') : null;
+      const raw = typeof window !== 'undefined' ? localStorage.getItem('access_token') : null;
       if (raw && config.headers) {
         config.headers.Authorization = `Bearer ${raw}`;
       }

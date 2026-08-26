@@ -3,37 +3,28 @@ import api from "@/lib/axios";
 import { CourseFlat } from "./types";
 import { Course } from "@/types";
 
-type CreateDto = Partial<CourseFlat>;
-type UpdateDto = Partial<CourseFlat>;
+export interface CourseDto {
+  name: string;
+  price: number;
+  monthlyDuration?: number;
+  durationMont?: number;
+  lessonDuration?: number;
+  durationMinut?: number;
+  lessonInWeek?: number;
+  weekDays?: number[];
+  published?: boolean;
+  image?: string;
+  [key: string]: any;
+}
+
+export type CreateCourseDto = CourseDto;
+export type UpdateCourseDto = Partial<CourseDto>;
 
 export const coursesApi = {
-  /** Create course — if image provided → multipart, else → json */
-  create: async (dto: object, image?: File) => {
-    let data;
-
-    if (image) {
-      const form = new FormData();
-
-      // DTO qiymatlarini stringga aylantirib formga qo‘shamiz
-      Object.entries(dto).forEach(([key, value]) => {
-        if (value !== undefined && value !== null) {
-          form.append(key, typeof value === "object" ? JSON.stringify(value) : String(value));
-        }
-      });
-
-      // Backend FileInterceptor("image") kutgani uchun nomi "image" bo‘lishi kerak
-      form.append("image", image);
-
-      const res = await api.post("/courses/create", form, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
-      data = res.data;
-    } else {
-      const res = await api.post("/courses/create", dto);
-      data = res.data;
-    }
-
-    return data as { message: string; course: CourseFlat };
+  /** Create course — plain JSON REST API */
+  create: async (body: CreateCourseDto) => {
+    const res = await api.post("/courses/create", body);
+    return res.data as { message: string; course: CourseFlat };
   },
 
   /** Get all courses */
@@ -43,35 +34,15 @@ export const coursesApi = {
   },
 
   /** Get one course */
-  getOne: async (id: string) : Promise<Course>=> {
-    const { data } = await api.get<{message : string,course : Course}>(`/courses/get-one/${id}`);
+  getOne: async (id: string): Promise<Course> => {
+    const { data } = await api.get<{ message: string; course: Course }>(`/courses/get-one/${id}`);
     return data.course;
   },
 
-  /** Update course — image bo‘lsa multipart, bo‘lmasa JSON */
-  update: async (id: string, dto: UpdateDto, image?: File) : Promise< { message: string; course: CourseFlat }>=> {
-    let data;
-
-    if (image) {
-      const form = new FormData();
-      Object.entries(dto).forEach(([key, value]) => {
-        if (value !== undefined && value !== null) {
-          form.append(key, typeof value === "object" ? JSON.stringify(value) : String(value));
-        }
-      });
-      form.append("image", image);
-
-      const res = await api.patch(`/courses/update-one/${id}`, form, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
-      data = res.data;
-    } else {
-
-      const res = await api.patch(`/courses/update-one/${id}`, dto);
-      data = res.data;
-    }
-
-    return data as { message: string; course: CourseFlat };
+  /** Update course — plain JSON REST API */
+  update: async (id: string, body: UpdateCourseDto): Promise<{ message: string; course: CourseFlat }> => {
+    const res = await api.patch(`/courses/update-one/${id}`, body);
+    return res.data as { message: string; course: CourseFlat };
   },
 
   /** Delete one course */
@@ -80,3 +51,5 @@ export const coursesApi = {
     return data as { message: string; courseId?: string };
   },
 };
+
+export default coursesApi;

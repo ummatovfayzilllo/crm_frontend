@@ -9,7 +9,7 @@ export default function AdminLayout({
 }>) {
   return (
     <Providers>
-      <div className="h-screen w-screen flex flex-col overflow-hidden bg-white dark:bg-[url('/gemini-svg.svg')] dark:bg-cover dark:bg-center dark:bg-no-repeat dark:bg-fixed">
+      <div className="h-screen w-screen flex flex-col overflow-hidden bg-gray-50 dark:bg-[#0b0f19] dark:bg-[url('/gemini-svg.svg')] dark:bg-cover dark:bg-center dark:bg-no-repeat dark:bg-fixed">
         {/* Header */}
         <div className="flex-none">
           <Header />
@@ -23,7 +23,7 @@ export default function AdminLayout({
           </div>
 
           {/* O'ng qism */}
-          <div className="flex-1 min-w-0 overflow-y-auto px-4 sm:px-6 bg-gray-50 dark:bg-black/30 dark:backdrop-blur-sm text-black dark:text-white relative z-0">
+          <div className="flex-1 min-w-0 overflow-y-auto px-4 sm:px-6 bg-transparent dark:bg-black/40 dark:backdrop-blur-sm text-black dark:text-white relative z-0">
               {children}
           </div>
         </div>

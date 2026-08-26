@@ -4,12 +4,14 @@ import React, { useState, useEffect } from "react"
 import { cn } from "@/lib/utils"
 import { UserCircle2, Moon, Sun, LogOut, User, Menu, X } from "lucide-react"
 import { useTheme } from "next-themes"
+import { useRouter } from "next/navigation"
 import Left from "./Left"
 
 function Header() {
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const { theme, setTheme } = useTheme()
+  const router = useRouter()
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => setMounted(true), [])
@@ -18,13 +20,13 @@ function Header() {
     <header
       className={cn(
         "w-full h-16 px-4 sm:px-6 flex items-center justify-between",
-        "bg-white dark:bg-transparent dark:backdrop-blur-md shadow-md border-b dark:border-gray-700 relative z-50"
+        "bg-white dark:bg-slate-900/30 dark:backdrop-blur-xl dark:bg-transparent dark:backdrop-blur-md shadow-md border-b dark:border-gray-700 relative z-50"
       )}
     >
       <div className="flex items-center gap-3">
         <button
           onClick={() => setMobileMenuOpen(true)}
-          className="md:hidden p-2 rounded-md hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
+          className="md:hidden p-2 rounded-md hover:bg-gray-100 dark:hover:bg-slate-800/60 dark:bg-transparent transition-colors"
         >
           <Menu className="w-6 h-6 text-gray-700 dark:text-gray-200" />
         </button>
@@ -37,13 +39,13 @@ function Header() {
       <div className="flex items-center gap-2 sm:gap-4 relative">
         <button 
           onClick={() => setDropdownOpen(!dropdownOpen)}
-          className="flex items-center gap-2 p-2 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
+          className="flex items-center gap-2 p-2 rounded-full hover:bg-gray-100 dark:hover:bg-slate-800/60 dark:bg-transparent transition-colors"
         >
           <UserCircle2 className="w-6 h-6 sm:w-7 sm:h-7 text-gray-600 dark:text-gray-200" />
         </button>
 
         {dropdownOpen && (
-          <div className="absolute top-12 right-0 w-48 bg-white dark:bg-gray-800/90 dark:backdrop-blur-md rounded-md shadow-lg border border-gray-200 dark:border-gray-700 py-2 flex flex-col gap-1 overflow-hidden z-50">
+          <div className="absolute top-12 right-0 w-48 bg-white dark:bg-slate-900/30 dark:backdrop-blur-xl dark:bg-gray-800/90 dark:backdrop-blur-md rounded-md shadow-lg border border-gray-200 dark:border-gray-700 py-2 flex flex-col gap-1 overflow-hidden z-50">
             <button 
               onClick={() => setDropdownOpen(false)}
               className="w-full flex items-center gap-3 px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
@@ -61,7 +63,11 @@ function Header() {
               {mounted && theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
             </button>
             <button 
-              onClick={() => setDropdownOpen(false)}
+              onClick={() => {
+                localStorage.removeItem("access_token");
+                setDropdownOpen(false);
+                router.push("/sign");
+              }}
               className="w-full flex items-center gap-3 px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
             >
               <LogOut className="w-4 h-4" /> Exit
@@ -82,7 +88,7 @@ function Header() {
               <h2 className="text-xl font-bold text-white">Menu</h2>
               <button 
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-2 text-white/80 hover:text-white rounded-md hover:bg-white/10"
+                className="p-2 text-white/80 hover:text-white rounded-md hover:bg-white dark:bg-slate-900/30 dark:backdrop-blur-xl/10"
               >
                 <X className="w-6 h-6" />
               </button>

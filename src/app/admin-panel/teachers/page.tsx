@@ -86,7 +86,7 @@ import { Button } from "@/components/ui/button";export default function Teachers
                   <tr
                     key={t.id}
                     onClick={() => router.push(`/admin-panel/teachers/${t.id}`)}
-                    className={`hover:bg-gray-50 dark:bg-slate-800/60/80 transition-colors cursor-pointer group ${t.isDeleted ? 'opacity-60 grayscale-[50%]' : ''}`}
+                    className={`hover:bg-gray-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer group ${t.isDeleted ? 'opacity-60 grayscale-[50%]' : ''}`}
                   >
                     <td className="px-6 py-4 whitespace-nowrap text-gray-400 group-hover:text-gray-600 dark:text-gray-300 transition-colors">
                       {(index + 1).toString().padStart(2, '0')}
