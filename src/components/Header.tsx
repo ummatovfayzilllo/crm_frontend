@@ -76,18 +76,18 @@ function Header() {
         )}
       </div>
 
-      {/* Mobile Drawer (z-[9999] mutlaq yuqori qatlam va silliq Slide-In animatsiyasi) */}
+      {/* Mobile Drawer (z-[9999] mutlaq yuqori qatlam va butun ekran bo'ylab h-screen) */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-[9999] md:hidden flex">
+        <div className="fixed inset-0 z-[9999] md:hidden">
           {/* Backdrop qoraytirmasi */}
           <div 
             className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 animate-in fade-in"
             onClick={() => setMobileMenuOpen(false)}
           />
 
-          {/* Drawer Content with Slide-in Animation */}
-          <div className="relative w-80 max-w-[85vw] bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border-r border-gray-200 dark:border-slate-800 shadow-2xl flex flex-col h-full z-10 p-5 transform transition-transform duration-300 ease-out animate-in slide-in-from-left">
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-100 dark:border-slate-800">
+          {/* Drawer Content (To'liq ekran balandligi h-screen) */}
+          <div className="fixed inset-y-0 left-0 w-80 max-w-[85vw] h-screen bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border-r border-gray-200 dark:border-slate-800 shadow-2xl flex flex-col z-10 p-5 transform transition-transform duration-300 ease-out animate-in slide-in-from-left">
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-100 dark:border-slate-800 shrink-0">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-sm shadow-md shadow-indigo-500/30">
                   🎓
@@ -104,7 +104,8 @@ function Header() {
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto" onClick={() => setMobileMenuOpen(false)}>
+            {/* Menu ro'yxati (To'liq ko'rinuvchi scroll) */}
+            <div className="flex-1 overflow-y-auto pr-1" onClick={() => setMobileMenuOpen(false)}>
               <Left />
             </div>
           </div>
