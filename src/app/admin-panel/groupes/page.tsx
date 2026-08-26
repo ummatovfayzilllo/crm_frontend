@@ -78,29 +78,29 @@ function GroupesRender() {
         return (
             <div className="p-6 space-y-6">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                    <div className="h-8 w-48 bg-gray-200 rounded-md animate-pulse"></div>
-                    <div className="h-10 w-full sm:w-40 bg-gray-200 rounded-md animate-pulse"></div>
+                    <div className="h-8 w-48 bg-gray-200 dark:bg-slate-700/80 rounded-md animate-pulse"></div>
+                    <div className="h-10 w-full sm:w-40 bg-gray-200 dark:bg-slate-700/80 rounded-md animate-pulse"></div>
                 </div>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                     {[1, 2, 3, 4].map(i => (
-                        <div key={i} className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-                            <div className="h-4 w-24 bg-gray-200 rounded animate-pulse mb-4"></div>
-                            <div className="h-8 w-16 bg-gray-200 rounded animate-pulse"></div>
+                        <div key={i} className="bg-white dark:bg-slate-900/80 dark:backdrop-blur-md p-6 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700/50">
+                            <div className="h-4 w-24 bg-gray-200 dark:bg-slate-700/80 rounded animate-pulse mb-4"></div>
+                            <div className="h-8 w-16 bg-gray-200 dark:bg-slate-700/80 rounded animate-pulse"></div>
                         </div>
                     ))}
                 </div>
 
                 <div className="flex gap-4 items-center">
-                    <div className="h-10 w-64 bg-gray-200 rounded-md animate-pulse"></div>
-                    <div className="h-10 w-32 bg-gray-200 rounded-md animate-pulse"></div>
+                    <div className="h-10 w-64 bg-gray-200 dark:bg-slate-700/80 rounded-md animate-pulse"></div>
+                    <div className="h-10 w-32 bg-gray-200 dark:bg-slate-700/80 rounded-md animate-pulse"></div>
                 </div>
 
-                <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div className="h-12 bg-gray-50 border-b border-gray-100 animate-pulse"></div>
+                <div className="bg-white dark:bg-slate-900/80 dark:backdrop-blur-md rounded-xl shadow-sm border border-gray-100 dark:border-slate-700/50 overflow-hidden">
+                    <div className="h-12 bg-gray-50 dark:bg-slate-800/60 border-b border-gray-100 dark:border-slate-700/50 animate-pulse"></div>
                     {[1, 2, 3, 4, 5].map(i => (
-                        <div key={i} className="h-16 border-b border-gray-50 bg-white animate-pulse flex items-center px-6 gap-4">
-                             <div className="h-4 w-full bg-gray-100 rounded"></div>
+                        <div key={i} className="h-16 border-b border-gray-50 bg-white dark:bg-slate-900/80 dark:backdrop-blur-md animate-pulse flex items-center px-6 gap-4">
+                             <div className="h-4 w-full bg-gray-100 dark:bg-slate-800/80 rounded"></div>
                         </div>
                     ))}
                 </div>
@@ -124,8 +124,8 @@ function GroupesRender() {
             {/* Header */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                    <h1 className="text-xl sm:text-2xl font-bold text-gray-900">Guruhlar Boshqaruvi</h1>
-                    <p className="text-xs sm:text-sm text-gray-500 mt-1">O'quv markazidagi barcha guruhlar ro'yxati va statistikasi</p>
+                    <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100">Guruhlar Boshqaruvi</h1>
+                    <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">O'quv markazidagi barcha guruhlar ro'yxati va statistikasi</p>
                 </div>
                 <button 
                     onClick={() => setIsOpenModal(true)}
@@ -138,38 +138,38 @@ function GroupesRender() {
 
             {/* Stat Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="bg-white p-4 sm:p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                <div className="bg-white dark:bg-slate-900/80 dark:backdrop-blur-md p-4 sm:p-6 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700/50 hover:shadow-md transition-shadow">
                     <div className="flex items-center justify-between mb-4">
-                        <p className="text-sm font-medium text-gray-500">Jami Guruhlar</p>
+                        <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Jami Guruhlar</p>
                         <div className="p-2 bg-blue-50 text-blue-600 rounded-lg"><BookOpen className="w-5 h-5" /></div>
                     </div>
-                    <h3 className="text-2xl sm:text-3xl font-bold text-gray-900">{stats.totalGroups}</h3>
+                    <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100">{stats.totalGroups}</h3>
                 </div>
-                <div className="bg-white p-4 sm:p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                <div className="bg-white dark:bg-slate-900/80 dark:backdrop-blur-md p-4 sm:p-6 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700/50 hover:shadow-md transition-shadow">
                     <div className="flex items-center justify-between mb-4">
-                        <p className="text-sm font-medium text-gray-500">Faol Guruhlar</p>
+                        <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Faol Guruhlar</p>
                         <div className="p-2 bg-emerald-50 text-emerald-600 rounded-lg"><CheckCircle2 className="w-5 h-5" /></div>
                     </div>
-                    <h3 className="text-2xl sm:text-3xl font-bold text-gray-900">{stats.activeGroups}</h3>
+                    <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100">{stats.activeGroups}</h3>
                 </div>
-                <div className="bg-white p-4 sm:p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                <div className="bg-white dark:bg-slate-900/80 dark:backdrop-blur-md p-4 sm:p-6 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700/50 hover:shadow-md transition-shadow">
                     <div className="flex items-center justify-between mb-4">
-                        <p className="text-sm font-medium text-gray-500">Jami O'quvchilar</p>
+                        <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Jami O'quvchilar</p>
                         <div className="p-2 bg-purple-50 text-purple-600 rounded-lg"><Users className="w-5 h-5" /></div>
                     </div>
-                    <h3 className="text-2xl sm:text-3xl font-bold text-gray-900">{stats.totalStudents}</h3>
+                    <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100">{stats.totalStudents}</h3>
                 </div>
-                <div className="bg-white p-4 sm:p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                <div className="bg-white dark:bg-slate-900/80 dark:backdrop-blur-md p-4 sm:p-6 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700/50 hover:shadow-md transition-shadow">
                     <div className="flex items-center justify-between mb-4">
-                        <p className="text-sm font-medium text-gray-500">Jami Darslar</p>
+                        <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Jami Darslar</p>
                         <div className="p-2 bg-orange-50 text-orange-600 rounded-lg"><Clock className="w-5 h-5" /></div>
                     </div>
-                    <h3 className="text-2xl sm:text-3xl font-bold text-gray-900">{stats.totalLessons}</h3>
+                    <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100">{stats.totalLessons}</h3>
                 </div>
             </div>
 
             {/* Filters & Search */}
-            <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center">
+            <div className="bg-white dark:bg-slate-900/80 dark:backdrop-blur-md p-4 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700/50 flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center">
                 <div className="relative w-full md:max-w-md">
                     <Search className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
                     <input 
@@ -177,17 +177,17 @@ function GroupesRender() {
                         placeholder="Guruh, kurs yoki o'qituvchini izlash..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-sm"
+                        className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-slate-700/50 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-sm"
                     />
                 </div>
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                     <div className="hidden sm:flex items-center gap-2">
-                        <Filter className="w-4 h-4 text-gray-500" />
+                        <Filter className="w-4 h-4 text-gray-500 dark:text-gray-400" />
                     </div>
                     <select 
                         value={filterStatus}
                         onChange={(e) => setFilterStatus(e.target.value as any)}
-                        className="w-full sm:w-auto border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                        className="w-full sm:w-auto border border-gray-200 dark:border-slate-700/50 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-slate-900/80 dark:backdrop-blur-md"
                     >
                         <option value="all">Barcha holatlar</option>
                         <option value="active">Boshlangan</option>
@@ -198,10 +198,10 @@ function GroupesRender() {
             </div>
 
             {/* Table */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+            <div className="bg-white dark:bg-slate-900/80 dark:backdrop-blur-md rounded-xl shadow-sm border border-gray-100 dark:border-slate-700/50 overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm whitespace-nowrap">
-                        <thead className="bg-gray-50 text-gray-600 font-medium border-b border-gray-100">
+                        <thead className="bg-gray-50 dark:bg-slate-800/60 text-gray-600 dark:text-gray-300 font-medium border-b border-gray-100 dark:border-slate-700/50">
                             <tr>
                                 <th className="px-6 py-4">Guruh & Kurs</th>
                                 <th className="px-6 py-4">O'qituvchi</th>
@@ -214,22 +214,22 @@ function GroupesRender() {
                         <tbody className="divide-y divide-gray-50">
                             {filteredGroups.length > 0 ? (
                                 filteredGroups.map((group) => (
-                                    <tr key={group.id} className="hover:bg-gray-50/80 transition-colors group">
+                                    <tr key={group.id} className="hover:bg-gray-50 dark:bg-slate-800/60/80 transition-colors group">
                                         <td className="px-6 py-4">
-                                            <div className="font-semibold text-gray-900">{group.name}</div>
-                                            <div className="text-gray-500 text-xs mt-1 truncate max-w-[200px]">{group.courseName}</div>
+                                            <div className="font-semibold text-gray-900 dark:text-gray-100">{group.name}</div>
+                                            <div className="text-gray-500 dark:text-gray-400 text-xs mt-1 truncate max-w-[200px]">{group.courseName}</div>
                                         </td>
                                         <td className="px-6 py-4">
-                                            <div className="text-gray-900 font-medium">{group.teacherFirstName} {group.teacherLastName}</div>
+                                            <div className="text-gray-900 dark:text-gray-100 font-medium">{group.teacherFirstName} {group.teacherLastName}</div>
                                         </td>
                                         <td className="px-6 py-4">
-                                            <div className="text-gray-900">{group.romName} <span className="text-gray-400 text-xs">(#{group.romNumber})</span></div>
-                                            <div className="text-gray-500 text-xs mt-1">
+                                            <div className="text-gray-900 dark:text-gray-100">{group.romName} <span className="text-gray-400 text-xs">(#{group.romNumber})</span></div>
+                                            <div className="text-gray-500 dark:text-gray-400 text-xs mt-1">
                                                 {group.startDate ? new Date(group.startDate).toLocaleDateString() : "Sana yo'q"}
                                             </div>
                                         </td>
                                         <td className="px-6 py-4">
-                                            <div className="flex justify-center gap-4 text-xs text-gray-600">
+                                            <div className="flex justify-center gap-4 text-xs text-gray-600 dark:text-gray-300">
                                                 <div className="flex flex-col items-center gap-1" title="O'quvchilar">
                                                     <Users className="w-4 h-4 text-blue-500" />
                                                     <span>{group.studentCount}</span>
@@ -275,7 +275,7 @@ function GroupesRender() {
                                     <td colSpan={6} className="px-6 py-12 text-center">
                                         <div className="flex flex-col items-center justify-center text-gray-400">
                                             <Search className="w-12 h-12 mb-3 text-gray-300" />
-                                            <p className="text-gray-500 text-sm">Hech narsa topilmadi</p>
+                                            <p className="text-gray-500 dark:text-gray-400 text-sm">Hech narsa topilmadi</p>
                                         </div>
                                     </td>
                                 </tr>

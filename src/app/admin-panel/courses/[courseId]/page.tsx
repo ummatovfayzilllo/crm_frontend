@@ -44,7 +44,7 @@ export default function CoursePage({
 
     if (!course) {
         return (
-            <div className="p-6 text-gray-600">
+            <div className="p-6 text-gray-600 dark:text-gray-300">
                 <h1 className="text-xl font-semibold">⏳ Kurs ma’lumotlari yuklanmoqda...</h1>
                 <p className="mt-2 font-mono">{courseId}</p>
             </div>
@@ -78,10 +78,10 @@ export default function CoursePage({
                 )}
                 <div>
                     <h1 className="text-3xl font-semibold text-blue-600">{course.name}</h1>
-                    <p className="text-gray-500 mt-1">
+                    <p className="text-gray-500 dark:text-gray-400 mt-1">
                         Narxi: <span className="font-medium">{course.price.toLocaleString()} so‘m</span>
                     </p>
-                    <p className="text-gray-500">
+                    <p className="text-gray-500 dark:text-gray-400">
                         Davomiyligi: {course.durationMont} oy, {course.durationMinut} daqiqa
                     </p>
                 </div>
@@ -89,14 +89,14 @@ export default function CoursePage({
 
             {/* 📋 Guruhlar jadvali */}
             <div>
-                <h2 className="text-xl font-semibold mb-2 text-gray-700">Guruhlar ro‘yxati</h2>
+                <h2 className="text-xl font-semibold mb-2 text-gray-700 dark:text-gray-200">Guruhlar ro‘yxati</h2>
 
                 {loading ? (
-                    <p className="text-gray-500">⏳ Yuklanmoqda...</p>
+                    <p className="text-gray-500 dark:text-gray-400">⏳ Yuklanmoqda...</p>
                 ) : error ? (
                     <p className="text-red-500">❌ Xatolik: {error}</p>
                 ) : groupesByCourseId.length === 0 ? (
-                    <p className="text-gray-500">Bu kursda hali guruhlar mavjud emas.</p>
+                    <p className="text-gray-500 dark:text-gray-400">Bu kursda hali guruhlar mavjud emas.</p>
                 ) : (
                     <div className="overflow-x-auto">
                         <table className="min-w-full border border-gray-300 rounded-xl shadow-sm">
@@ -131,7 +131,7 @@ export default function CoursePage({
                                             ) : g.isStart ? (
                                                 <span className="text-green-600 font-medium">Faol</span>
                                             ) : (
-                                                <span className="text-gray-500">Kutilmoqda</span>
+                                                <span className="text-gray-500 dark:text-gray-400">Kutilmoqda</span>
                                             )}
                                         </td>
                                         <td className="px-4 py-2 text-center">

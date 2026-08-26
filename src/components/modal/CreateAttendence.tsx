@@ -122,11 +122,11 @@ const CreateAttendence: React.FC<CreateAttendenceProps> = ({ lessonId, students 
     // 📋 Jadval
     return (
         <div className="space-y-4">
-            <h2 className="text-xl font-semibold text-gray-800">
+            <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100">
                 🧾 Dars davomat jadvali
             </h2>
 
-            <div className="overflow-x-auto bg-white shadow-md rounded-lg">
+            <div className="overflow-x-auto bg-white dark:bg-slate-900/80 dark:backdrop-blur-md shadow-md rounded-lg">
                 <table className="min-w-full text-left text-sm whitespace-nowrap">
                     <thead className="bg-blue-600">
                         <tr>
@@ -142,7 +142,7 @@ const CreateAttendence: React.FC<CreateAttendenceProps> = ({ lessonId, students 
                     <tbody className="divide-y divide-gray-200">
                         {attendances.length > 0 ? (
                             attendances.map((a, index) => (
-                                <tr key={a.id} className="hover:bg-gray-50">
+                                <tr key={a.id} className="hover:bg-gray-50 dark:bg-slate-800/60">
                                     <td className="px-4 py-3">{index + 1}</td>
                                     <td className="px-4 py-3">{a.studentName}</td>
                                     <td className="px-4 py-3">{a.studentPhone}</td>
@@ -175,7 +175,7 @@ const CreateAttendence: React.FC<CreateAttendenceProps> = ({ lessonId, students 
                             ))
                         ) : (
                             <tr>
-                                <td colSpan={7} className="px-4 py-8 text-center text-gray-500">
+                                <td colSpan={7} className="px-4 py-8 text-center text-gray-500 dark:text-gray-400">
                                     Davomat ma’lumotlari yo‘q
                                 </td>
                             </tr>

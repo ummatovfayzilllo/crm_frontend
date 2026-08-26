@@ -79,7 +79,7 @@ function LessonPage({ params }: LessonPageParamsType) {
 
   if (loadingLesson)
     return (
-      <div className="flex justify-center items-center h-screen text-gray-600">
+      <div className="flex justify-center items-center h-screen text-gray-600 dark:text-gray-300">
         <div className="animate-spin h-5 w-5 border-2 border-blue-600 border-t-transparent rounded-full mx-auto" />
         <p className="ml-3 text-lg">Dars ma’lumotlari yuklanmoqda...</p>
       </div>
@@ -87,7 +87,7 @@ function LessonPage({ params }: LessonPageParamsType) {
 
   if (!lesson)
     return (
-      <div className="flex flex-col items-center mt-10 text-gray-700">
+      <div className="flex flex-col items-center mt-10 text-gray-700 dark:text-gray-200">
         <p className="text-lg font-medium">❌ Dars topilmadi</p>
         <button
           onClick={() => router.back()}
@@ -100,9 +100,9 @@ function LessonPage({ params }: LessonPageParamsType) {
 
   // === 6️⃣ Render qismi ===
   return (
-    <div className="min-h-screen flex flex-col items-center bg-gray-50 py-10 px-4 space-y-6">
+    <div className="min-h-screen flex flex-col items-center bg-gray-50 dark:bg-slate-800/60 py-10 px-4 space-y-6">
       {/* Dars tafsilotlari */}
-      <div className="bg-white rounded-xl shadow-lg p-6 w-full max-w-5xl relative">
+      <div className="bg-white dark:bg-slate-900/80 dark:backdrop-blur-md rounded-xl shadow-lg p-6 w-full max-w-5xl relative">
         {/* Ortga qaytish */}
         <button
           onClick={() => router.back()}
@@ -112,12 +112,12 @@ function LessonPage({ params }: LessonPageParamsType) {
         </button>
 
         {/* Header */}
-        <h1 className="text-2xl font-semibold text-center text-gray-800 mb-6">
+        <h1 className="text-2xl font-semibold text-center text-gray-800 dark:text-gray-100 mb-6">
           🧾 Dars tafsilotlari
         </h1>
 
         {/* Lesson ma’lumotlari */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-6 text-sm text-gray-700 w-full">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-6 text-sm text-gray-700 dark:text-gray-200 w-full">
           <div>
             <p className="font-medium">📚 Dars raqami:</p>
             <p>{lesson.lessonNumber}</p>
@@ -172,11 +172,11 @@ function LessonPage({ params }: LessonPageParamsType) {
       </div>
 
       {/* 🎯 Davomat jadvali */}
-      <div className="bg-white rounded-xl shadow-lg p-6 w-full max-w-5xl">
-        <h2 className="text-xl font-semibold text-gray-800 mb-4">✅ Davomat</h2>
+      <div className="bg-white dark:bg-slate-900/80 dark:backdrop-blur-md rounded-xl shadow-lg p-6 w-full max-w-5xl">
+        <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-4">✅ Davomat</h2>
 
         {loadingStudents ? (
-          <div className="flex justify-center py-6 text-gray-500">
+          <div className="flex justify-center py-6 text-gray-500 dark:text-gray-400">
             <div className="animate-spin h-5 w-5 border-2 border-blue-600 border-t-transparent rounded-full mx-auto" />
           </div>
         ) : (

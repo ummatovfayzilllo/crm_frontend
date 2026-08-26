@@ -28,12 +28,12 @@ export default function GroupeRender({ params }: { params: Promise<{ groupid: st
         return groupes && groupes[0] ? groupes?.find((g: any) => g.id === selectedGroupId) : null
     }, [selectedGroupId, groupes])
 
-    if (loading) return <p className="text-center text-gray-500">⏳ Guruhlar yuklanmoqda...</p>
+    if (loading) return <p className="text-center text-gray-500 dark:text-gray-400">⏳ Guruhlar yuklanmoqda...</p>
     if (error) return <p className="text-center text-red-500">Xatolik yuz berdi: {error}</p>
-    if (!selectedGroupId) return <p className="text-center text-gray-500">Hech qanday guruh tanlanmagan.</p>
+    if (!selectedGroupId) return <p className="text-center text-gray-500 dark:text-gray-400">Hech qanday guruh tanlanmagan.</p>
 
 
-    if (!selectedGroup) return <p className="text-center text-gray-500">Tanlangan guruh topilmadi.</p>
+    if (!selectedGroup) return <p className="text-center text-gray-500 dark:text-gray-400">Tanlangan guruh topilmadi.</p>
 
     return (
         <div className="flex flex-col justify-center p-4">
@@ -46,11 +46,11 @@ export default function GroupeRender({ params }: { params: Promise<{ groupid: st
                     Ortga
                 </button>
             </div>
-            <div className="relative bg-white shadow-lg rounded-2xl p-6 w-full max-w-md border border-blue-500">
+            <div className="relative bg-white dark:bg-slate-900/80 dark:backdrop-blur-md shadow-lg rounded-2xl p-6 w-full max-w-md border border-blue-500">
                 {/* 🔘 CLOSE tugmasi */}
                 <button
                     onClick={() => setGroupId(null)}
-                    className="absolute top-3 right-3 text-gray-500 hover:text-red-500 transition-colors"
+                    className="absolute top-3 right-3 text-gray-500 dark:text-gray-400 hover:text-red-500 transition-colors"
                     title="Yopish"
                 >
                     ✕
@@ -60,7 +60,7 @@ export default function GroupeRender({ params }: { params: Promise<{ groupid: st
                     {selectedGroup.name}
                 </h2>
 
-                <div className="space-y-2 text-gray-700">
+                <div className="space-y-2 text-gray-700 dark:text-gray-200">
                     <p><span className="font-medium">Kurs:</span> {selectedGroup.courseName}</p>
                     <p><span className="font-medium">O‘qituvchi:</span> {selectedGroup.teacherFirstName} {selectedGroup.teacherLastName}</p>
                     <p><span className="font-medium">Telefon:</span> {selectedGroup.teacherPhone}</p>

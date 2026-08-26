@@ -79,15 +79,15 @@ function StudentPage({ params }: StudentPagePropsType) {
 
     if (!student) {
         return (
-            <div className="flex justify-center items-center h-screen text-gray-600">
+            <div className="flex justify-center items-center h-screen text-gray-600 dark:text-gray-300">
                 <p>❌ Talaba topilmadi</p>
             </div>
         )
     }
 
     return (
-        <div className="min-h-screen flex justify-center items-start p-10 bg-gray-50">
-            <div className="bg-white shadow-lg rounded-xl p-6 w-full max-w-md">
+        <div className="min-h-screen flex justify-center items-start p-10 bg-gray-50 dark:bg-slate-800/60">
+            <div className="bg-white dark:bg-slate-900/80 dark:backdrop-blur-md shadow-lg rounded-xl p-6 w-full max-w-md">
                 {/* Back Button */}
                 <div className="mb-4">
                     <button
@@ -112,14 +112,14 @@ function StudentPage({ params }: StudentPagePropsType) {
                         />
                     </div>
 
-                    <h2 className="mt-3 text-xl font-semibold text-gray-800">
+                    <h2 className="mt-3 text-xl font-semibold text-gray-800 dark:text-gray-100">
                         {student.user.fullName}
                     </h2>
                     <p className="text-sm text-indigo-600 font-medium">{student.role}</p>
                 </div>
 
                 {/* Talaba ma'lumotlari */}
-                <div className="mt-4 space-y-1 text-gray-600 text-sm border-t border-gray-200 pt-3">
+                <div className="mt-4 space-y-1 text-gray-600 dark:text-gray-300 text-sm border-t border-gray-200 dark:border-slate-700/50 pt-3">
                     <p>📧 <b>Email:</b> {student.user.email}</p>
                     <p>📞 <b>Telefon:</b> {student.user.phone}</p>
                     <p>🎂 <b>Tug‘ilgan sana:</b> {student.user.birthDay}</p>
@@ -145,7 +145,7 @@ function StudentPage({ params }: StudentPagePropsType) {
                             ))}
                         </select>
                     ) : (
-                        <p className="text-gray-500 text-sm">
+                        <p className="text-gray-500 dark:text-gray-400 text-sm">
                             📘 Barcha guruhlarga obuna bo‘lgan
                         </p>
                     )}

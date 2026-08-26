@@ -60,7 +60,7 @@ export default function LessonsRender({ params }: { params: Promise<{ groupid: s
   // === Loading holati ===
   if (loading) {
     return (
-      <div className="flex justify-center items-center h-screen text-gray-600">
+      <div className="flex justify-center items-center h-screen text-gray-600 dark:text-gray-300">
         <div className="animate-spin h-5 w-5 border-2 border-blue-600 border-t-transparent rounded-full mx-auto" />
         <p className="ml-3 text-lg">Darslar yuklanmoqda...</p>
       </div>
@@ -95,7 +95,7 @@ export default function LessonsRender({ params }: { params: Promise<{ groupid: s
 
       {/* Lessons table */}
       {lessons.length > 0 ? (
-        <div className="bg-white shadow-md rounded-xl overflow-hidden">
+        <div className="bg-white dark:bg-slate-900/80 dark:backdrop-blur-md shadow-md rounded-xl overflow-hidden">
           <table className="min-w-full border border-gray-300">
             <thead className="bg-blue-600 text-white">
               <tr>
@@ -138,18 +138,18 @@ export default function LessonsRender({ params }: { params: Promise<{ groupid: s
             </tbody>
           </table>
 
-          <div className="text-sm text-gray-600 mt-2 text-right px-4 py-2">
+          <div className="text-sm text-gray-600 dark:text-gray-300 mt-2 text-right px-4 py-2">
             Jami darslar: {lessons.length}
           </div>
         </div>
       ) : (
-        <p className="text-center text-gray-500">📘 Darslar topilmadi.</p>
+        <p className="text-center text-gray-500 dark:text-gray-400">📘 Darslar topilmadi.</p>
       )}
 
       {/* Modal (Create Lesson) */}
       {isOpenModal && group && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
-          <div className="bg-white rounded-xl shadow-lg p-6 w-full max-w-lg relative">
+          <div className="bg-white dark:bg-slate-900/80 dark:backdrop-blur-md rounded-xl shadow-lg p-6 w-full max-w-lg relative">
             <button
               onClick={() => setIsOpenModal(false)}
               className="absolute top-2 right-2 text-red-500 hover:text-red-700 transition"

@@ -99,7 +99,7 @@ function CreateLesson({ props }: { props: CreateLessonProps }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="max-w-md mx-auto bg-white rounded-2xl shadow-md p-6 flex flex-col gap-4 mt-10"
+      className="max-w-md mx-auto bg-white dark:bg-slate-900/80 dark:backdrop-blur-md rounded-2xl shadow-md p-6 flex flex-col gap-4 mt-10"
     >
       <div className="flex justify-between items-center">
         <h2 className="text-xl font-semibold">🧑‍🏫 Yangi Dars Yaratish</h2>
@@ -139,7 +139,7 @@ function CreateLesson({ props }: { props: CreateLessonProps }) {
 
       {/* Time select */}
       {showTimeSelect && (
-        <div className="bg-gray-50 border p-3 rounded-lg">
+        <div className="bg-gray-50 dark:bg-slate-800/60 border p-3 rounded-lg">
           <div className="flex gap-3">
             <div className="flex-1">
               <label className="text-sm font-medium mb-1 block">Soat</label>
@@ -183,7 +183,7 @@ function CreateLesson({ props }: { props: CreateLessonProps }) {
       )}
 
       {startDate && (
-        <div className="text-sm text-gray-600">
+        <div className="text-sm text-gray-600 dark:text-gray-300">
           <p>🕒 Tanlangan vaqt: <span className="font-semibold">{new Date(startDate).toLocaleString()}</span></p>
         </div>
       )}

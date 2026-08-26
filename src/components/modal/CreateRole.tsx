@@ -53,7 +53,7 @@ function CreateRole() {
   }, [])
 
   return (
-    <div className="fixed top-0 right-0 h-screen w-[30%] border-l bg-white shadow-2xl p-5 overflow-y-auto">
+    <div className="fixed top-0 right-0 h-screen w-[30%] border-l bg-white dark:bg-slate-900/80 dark:backdrop-blur-md shadow-2xl p-5 overflow-y-auto">
       <h2 className="text-xl font-semibold mb-4">Create Staff Role</h2>
 
       <form onSubmit={createRole} className="flex flex-col gap-4">

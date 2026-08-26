@@ -29,12 +29,12 @@ import { Button } from "@/components/ui/button";export default function Teachers
     return (
       <div className="p-4 md:p-6 space-y-6 w-full max-w-7xl mx-auto">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-4">
-          <div className="h-8 bg-gray-200 rounded-md w-48 animate-pulse"></div>
-          <div className="h-10 bg-gray-200 rounded-md w-40 animate-pulse"></div>
+          <div className="h-8 bg-gray-200 dark:bg-slate-700/80 rounded-md w-48 animate-pulse"></div>
+          <div className="h-10 bg-gray-200 dark:bg-slate-700/80 rounded-md w-40 animate-pulse"></div>
         </div>
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 space-y-4">
+        <div className="bg-white dark:bg-slate-900/80 dark:backdrop-blur-md rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700/50 p-4 space-y-4">
           {[1, 2, 3, 4, 5].map((i) => (
-            <div key={i} className="h-16 bg-gray-50 rounded-xl animate-pulse"></div>
+            <div key={i} className="h-16 bg-gray-50 dark:bg-slate-800/60 rounded-xl animate-pulse"></div>
           ))}
         </div>
       </div>
@@ -55,8 +55,8 @@ import { Button } from "@/components/ui/button";export default function Teachers
       {/* HEADER */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div>
-          <h2 className="text-2xl font-bold text-gray-800 tracking-tight">O‘qituvchilar</h2>
-          <p className="text-sm text-gray-500 mt-1">Barcha o'qituvchilar ro'yxati va ularni boshqarish.</p>
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100 tracking-tight">O‘qituvchilar</h2>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Barcha o'qituvchilar ro'yxati va ularni boshqarish.</p>
         </div>
         <Button 
           variant="default" 
@@ -68,11 +68,11 @@ import { Button } from "@/components/ui/button";export default function Teachers
       </div>
 
       {teachers?.length > 0 ? (
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <div className="bg-white dark:bg-slate-900/80 dark:backdrop-blur-md rounded-2xl shadow-sm border border-gray-100 dark:border-slate-700/50 overflow-hidden">
           {/* DESKTOP TABLE */}
           <div className="hidden md:block overflow-x-auto">
-            <table className="w-full text-left text-sm text-gray-600">
-              <thead className="bg-gray-50 text-gray-700 font-semibold border-b border-gray-100 uppercase text-xs tracking-wider">
+            <table className="w-full text-left text-sm text-gray-600 dark:text-gray-300">
+              <thead className="bg-gray-50 dark:bg-slate-800/60 text-gray-700 dark:text-gray-200 font-semibold border-b border-gray-100 dark:border-slate-700/50 uppercase text-xs tracking-wider">
                 <tr>
                   <th className="px-6 py-4">#</th>
                   <th className="px-6 py-4">O'qituvchi</th>
@@ -86,9 +86,9 @@ import { Button } from "@/components/ui/button";export default function Teachers
                   <tr
                     key={t.id}
                     onClick={() => router.push(`/admin-panel/teachers/${t.id}`)}
-                    className={`hover:bg-gray-50/80 transition-colors cursor-pointer group ${t.isDeleted ? 'opacity-60 grayscale-[50%]' : ''}`}
+                    className={`hover:bg-gray-50 dark:bg-slate-800/60/80 transition-colors cursor-pointer group ${t.isDeleted ? 'opacity-60 grayscale-[50%]' : ''}`}
                   >
-                    <td className="px-6 py-4 whitespace-nowrap text-gray-400 group-hover:text-gray-600 transition-colors">
+                    <td className="px-6 py-4 whitespace-nowrap text-gray-400 group-hover:text-gray-600 dark:text-gray-300 transition-colors">
                       {(index + 1).toString().padStart(2, '0')}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
@@ -97,7 +97,7 @@ import { Button } from "@/components/ui/button";export default function Teachers
                           <img
                             src={t.user.image}
                             alt={t.user.fullName}
-                            className="w-10 h-10 rounded-full object-cover border border-gray-200"
+                            className="w-10 h-10 rounded-full object-cover border border-gray-200 dark:border-slate-700/50"
                           />
                         ) : (
                           <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-100 to-blue-50 flex items-center justify-center text-blue-600 font-bold border border-blue-100">
@@ -105,17 +105,17 @@ import { Button } from "@/components/ui/button";export default function Teachers
                           </div>
                         )}
                         <div>
-                          <p className="font-semibold text-gray-800 group-hover:text-blue-600 transition-colors">{t.user?.fullName || "-"}</p>
+                          <p className="font-semibold text-gray-800 dark:text-gray-100 group-hover:text-blue-600 transition-colors">{t.user?.fullName || "-"}</p>
                         </div>
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex flex-col">
-                        <span className="text-gray-800 font-medium">{t.user?.phone || "-"}</span>
+                        <span className="text-gray-800 dark:text-gray-100 font-medium">{t.user?.phone || "-"}</span>
                         <span className="text-xs text-gray-400">{t.user?.email || "-"}</span>
                       </div>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-gray-500">
+                    <td className="px-6 py-4 whitespace-nowrap text-gray-500 dark:text-gray-400">
                       {t.user?.birthDay
                         ? new Date(t.user.birthDay).toLocaleDateString("uz-UZ")
                         : "-"}
@@ -143,7 +143,7 @@ import { Button } from "@/components/ui/button";export default function Teachers
               <div 
                 key={t.id}
                 onClick={() => router.push(`/admin-panel/teachers/${t.id}`)}
-                className={`p-4 active:bg-gray-50 transition-colors cursor-pointer ${t.isDeleted ? 'opacity-60' : ''}`}
+                className={`p-4 active:bg-gray-50 dark:bg-slate-800/60 transition-colors cursor-pointer ${t.isDeleted ? 'opacity-60' : ''}`}
               >
                 <div className="flex justify-between items-start mb-3">
                   <div className="flex items-center gap-3">
@@ -151,7 +151,7 @@ import { Button } from "@/components/ui/button";export default function Teachers
                       <img
                         src={t.user.image}
                         alt={t.user.fullName}
-                        className="w-12 h-12 rounded-full object-cover border border-gray-200 shadow-sm"
+                        className="w-12 h-12 rounded-full object-cover border border-gray-200 dark:border-slate-700/50 shadow-sm"
                       />
                     ) : (
                       <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-blue-100 to-blue-50 flex items-center justify-center text-blue-600 font-bold border border-blue-100 shadow-sm">
@@ -159,8 +159,8 @@ import { Button } from "@/components/ui/button";export default function Teachers
                       </div>
                     )}
                     <div>
-                      <h3 className="font-semibold text-gray-800 text-base">{t.user?.fullName || "-"}</h3>
-                      <p className="text-xs text-gray-500 font-medium mt-0.5">{t.user?.phone || "-"}</p>
+                      <h3 className="font-semibold text-gray-800 dark:text-gray-100 text-base">{t.user?.fullName || "-"}</h3>
+                      <p className="text-xs text-gray-500 dark:text-gray-400 font-medium mt-0.5">{t.user?.phone || "-"}</p>
                     </div>
                   </div>
                   <div>
@@ -175,9 +175,9 @@ import { Button } from "@/components/ui/button";export default function Teachers
                     )}
                   </div>
                 </div>
-                <div className="flex justify-between items-center text-xs text-gray-500 bg-gray-50 p-2.5 rounded-lg border border-gray-100">
+                <div className="flex justify-between items-center text-xs text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-slate-800/60 p-2.5 rounded-lg border border-gray-100 dark:border-slate-700/50">
                   <span className="truncate max-w-[150px]">{t.user?.email || "Email yo'q"}</span>
-                  <span className="font-medium text-gray-600">
+                  <span className="font-medium text-gray-600 dark:text-gray-300">
                     {t.user?.birthDay ? new Date(t.user.birthDay).toLocaleDateString("uz-UZ") : "Sana yo'q"}
                   </span>
                 </div>
@@ -186,17 +186,17 @@ import { Button } from "@/components/ui/button";export default function Teachers
           </div>
           
           {/* FOOTER */}
-          <div className="px-6 py-4 bg-gray-50/50 border-t border-gray-100 text-sm text-gray-500 flex justify-between items-center">
-            <span>Jami o‘qituvchilar: <strong className="text-gray-700 bg-gray-200 px-2 py-0.5 rounded-full ml-1">{teachers.length}</strong></span>
+          <div className="px-6 py-4 bg-gray-50 dark:bg-slate-800/60/50 border-t border-gray-100 dark:border-slate-700/50 text-sm text-gray-500 dark:text-gray-400 flex justify-between items-center">
+            <span>Jami o‘qituvchilar: <strong className="text-gray-700 dark:text-gray-200 bg-gray-200 dark:bg-slate-700/80 px-2 py-0.5 rounded-full ml-1">{teachers.length}</strong></span>
           </div>
         </div>
       ) : (
-        <div className="flex flex-col items-center justify-center py-16 px-4 bg-white rounded-2xl border border-gray-100 border-dashed">
-          <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mb-4">
+        <div className="flex flex-col items-center justify-center py-16 px-4 bg-white dark:bg-slate-900/80 dark:backdrop-blur-md rounded-2xl border border-gray-100 dark:border-slate-700/50 border-dashed">
+          <div className="w-16 h-16 bg-gray-50 dark:bg-slate-800/60 rounded-full flex items-center justify-center mb-4">
             <span className="text-2xl">📭</span>
           </div>
-          <h3 className="text-lg font-medium text-gray-800 mb-1">Hech narsa topilmadi</h3>
-          <p className="text-sm text-gray-500 text-center max-w-sm">Hozircha tizimda o'qituvchilar mavjud emas. Yangi qo'shish tugmasini bosing.</p>
+          <h3 className="text-lg font-medium text-gray-800 dark:text-gray-100 mb-1">Hech narsa topilmadi</h3>
+          <p className="text-sm text-gray-500 dark:text-gray-400 text-center max-w-sm">Hozircha tizimda o'qituvchilar mavjud emas. Yangi qo'shish tugmasini bosing.</p>
         </div>
       )}
 
@@ -207,7 +207,7 @@ import { Button } from "@/components/ui/button";export default function Teachers
             className="absolute inset-0 bg-gray-900/40 backdrop-blur-sm transition-opacity"
             onClick={() => setIsOpenModal(false)}
           />
-          <div className="relative z-10 w-full max-w-lg bg-white rounded-2xl shadow-2xl p-1 overflow-hidden transform transition-all duration-300 scale-100">
+          <div className="relative z-10 w-full max-w-lg bg-white dark:bg-slate-900/80 dark:backdrop-blur-md rounded-2xl shadow-2xl p-1 overflow-hidden transform transition-all duration-300 scale-100">
             <CreateUser onSuccess={onSuccess} setModal={setIsOpenModal} />
           </div>
         </div>

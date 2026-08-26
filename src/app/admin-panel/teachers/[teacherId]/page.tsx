@@ -29,14 +29,14 @@ function TeacherPage({ params }: TeacherParamType) {
   if (!teacher) {
     return (
       <div className="flex justify-center items-center w-full h-screen">
-        <p className="text-gray-600 text-lg">Teacher topilmadi...</p>
+        <p className="text-gray-600 dark:text-gray-300 text-lg">Teacher topilmadi...</p>
       </div>
     )
   }
 
   return (
-    <div className="flex justify-center items-center w-full h-screen bg-gray-50">
-      <div className="bg-white shadow-lg rounded-xl p-6 w-full max-w-md hover:shadow-2xl transition-all duration-300">
+    <div className="flex justify-center items-center w-full h-screen bg-gray-50 dark:bg-slate-800/60">
+      <div className="bg-white dark:bg-slate-900/80 dark:backdrop-blur-md shadow-lg rounded-xl p-6 w-full max-w-md hover:shadow-2xl transition-all duration-300">
         <div className="flex flex-col items-center">
           {/* Avatar */}
           <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-indigo-500 shadow-md">
@@ -52,23 +52,23 @@ function TeacherPage({ params }: TeacherParamType) {
           </div>
 
           {/* Name & Role */}
-          <h2 className="mt-4 text-2xl font-semibold text-gray-800">
+          <h2 className="mt-4 text-2xl font-semibold text-gray-800 dark:text-gray-100">
             {teacher.user.fullName}
           </h2>
           <p className="text-indigo-500 font-medium">{teacher.role}</p>
 
           {/* Info section */}
-          <div className="mt-4 w-full border-t border-gray-200 pt-4 text-sm text-gray-600 space-y-2">
+          <div className="mt-4 w-full border-t border-gray-200 dark:border-slate-700/50 pt-4 text-sm text-gray-600 dark:text-gray-300 space-y-2">
             <p>
-              <span className="font-semibold text-gray-700">📧 Email:</span>{" "}
+              <span className="font-semibold text-gray-700 dark:text-gray-200">📧 Email:</span>{" "}
               {teacher.user.email}
             </p>
             <p>
-              <span className="font-semibold text-gray-700">📞 Telefon:</span>{" "}
+              <span className="font-semibold text-gray-700 dark:text-gray-200">📞 Telefon:</span>{" "}
               {teacher.user.phone}
             </p>
             <p>
-              <span className="font-semibold text-gray-700">🎂 Tug‘ilgan sana:</span>{" "}
+              <span className="font-semibold text-gray-700 dark:text-gray-200">🎂 Tug‘ilgan sana:</span>{" "}
               {teacher.user.birthDay}
             </p>
           </div>

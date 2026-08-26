@@ -95,17 +95,17 @@ function CreateGroup({setModal,setGroupes} : CreateGroupProps) {
   }
 
   return (
-    <div className="fixed top-0 right-0 h-screen w-[35%] border-l bg-white shadow-2xl overflow-y-auto p-5">
+    <div className="fixed top-0 right-0 h-screen w-[35%] border-l bg-white dark:bg-slate-900/80 dark:backdrop-blur-md shadow-2xl overflow-y-auto p-5">
       {/* Header */}
       <div className="flex justify-between items-center mb-6 border-b pb-3">
         <h2 className="text-2xl font-semibold">Create Group</h2>
         <button
           onClick={() => setModal(false)}
-          className="p-2 hover:bg-gray-100 rounded-full transition"
+          className="p-2 hover:bg-gray-100 dark:bg-slate-800/80 rounded-full transition"
           aria-label="Close"
           disabled={loading} // ✅ loading bo‘lsa yopib bo‘lmaydi
         >
-          <X className="w-6 h-6 text-gray-600" />
+          <X className="w-6 h-6 text-gray-600 dark:text-gray-300" />
         </button>
       </div>
 
@@ -169,7 +169,7 @@ function CreateGroup({setModal,setGroupes} : CreateGroupProps) {
           ))}
         </select>
 
-        <label className="text-sm font-medium text-gray-600">Start date</label>
+        <label className="text-sm font-medium text-gray-600 dark:text-gray-300">Start date</label>
         <input
           type="datetime-local"
           name="startDate"

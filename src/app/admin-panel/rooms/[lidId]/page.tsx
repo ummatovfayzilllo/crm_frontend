@@ -68,7 +68,7 @@ function RoomPage() {
     if (lidId) fetchData()
   }, [lidId])
 
-  if (loading) return <div className="p-4 text-gray-500">Yuklanmoqda...</div>
+  if (loading) return <div className="p-4 text-gray-500 dark:text-gray-400">Yuklanmoqda...</div>
   if (error) return <div className="p-4 text-red-500">{error}</div>
   if (!data) return <></>
   return (
@@ -87,24 +87,24 @@ function RoomPage() {
       {/* Display room data */}
       {data.length > 0 ? (
         data.map((group) => (
-          <div key={group.id} className="p-4 border rounded-lg bg-white shadow-md mb-4">
+          <div key={group.id} className="p-4 border rounded-lg bg-white dark:bg-slate-900/80 dark:backdrop-blur-md shadow-md mb-4">
             <h2 className="text-lg font-semibold text-indigo-600">{group.courseName} - {group.name}</h2>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-gray-600 dark:text-gray-300">
               <b>O‘qituvchi:</b> {group.teacherFirstName} {group.teacherLastName}
             </p>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-gray-600 dark:text-gray-300">
               <b>Telefon:</b> {group.teacherPhone}
             </p>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-gray-600 dark:text-gray-300">
               <b>Talaba soni:</b> {group.studentCount}
             </p>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-gray-600 dark:text-gray-300">
               <b>Darslar soni:</b> {group.lessonCount}
             </p>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-gray-600 dark:text-gray-300">
               <b>To‘lovlar soni:</b> {group.paymentCount}
             </p>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-gray-600 dark:text-gray-300">
               <b>Xona:</b> {group.romName} - {group.romNumber}
             </p>
 
@@ -117,7 +117,7 @@ function RoomPage() {
                   startDate = new Date(startDate).toLocaleString("en-US", { year: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }).slice(0, -3)
                   endDate = new Date(endDate).toLocaleString("en-US", { year: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }).slice(0, -3)
                   return (
-                    <li key={lesson.id} className="text-sm text-gray-600 border w-max p-2 list-none">
+                    <li key={lesson.id} className="text-sm text-gray-600 dark:text-gray-300 border w-max p-2 list-none">
                       <b className="shadow-2xl">Dars {lesson.lessonNumber}</b>
                       <p>{startDate}</p>
                       <p className="shadow-2xl">{endDate}</p>
@@ -129,7 +129,7 @@ function RoomPage() {
           </div>
         ))
       ) : (
-        <p className="text-gray-600">Xonada guruh mavjud emas.</p>
+        <p className="text-gray-600 dark:text-gray-300">Xonada guruh mavjud emas.</p>
       )}
     </div>
   )

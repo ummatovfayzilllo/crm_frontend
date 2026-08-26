@@ -108,17 +108,17 @@ function CreateCourse({ setModal ,setCourses}: CreateCourseProps) {
   }
 
   return (
-    <div className="fixed top-0 right-0 h-screen w-[35%] bg-white shadow-2xl border-l border-gray-200 flex flex-col overflow-y-auto">
+    <div className="fixed top-0 right-0 h-screen w-[35%] bg-white dark:bg-slate-900/80 dark:backdrop-blur-md shadow-2xl border-l border-gray-200 dark:border-slate-700/50 flex flex-col overflow-y-auto">
       {/* Header */}
-      <div className="flex items-center justify-between px-6 py-4 border-b bg-gray-50">
-        <h2 className="text-lg font-semibold text-gray-800">📘 Yangi kurs</h2>
-        <button onClick={() => setModal(false)} className="p-2 hover:bg-gray-200 rounded-full">
+      <div className="flex items-center justify-between px-6 py-4 border-b bg-gray-50 dark:bg-slate-800/60">
+        <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100">📘 Yangi kurs</h2>
+        <button onClick={() => setModal(false)} className="p-2 hover:bg-gray-200 dark:bg-slate-700/80 rounded-full">
           <X size={20} />
         </button>
       </div>
 
       {/* Form */}
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4 p-6 text-sm text-gray-700">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4 p-6 text-sm text-gray-700 dark:text-gray-200">
         <Input
           name="name"
           label="Kurs nomi"
@@ -156,7 +156,7 @@ function CreateCourse({ setModal ,setCourses}: CreateCourseProps) {
                 className={`flex items-center gap-2 px-3 py-2 border rounded-lg cursor-pointer ${
                   form.weekDays.includes(d.id)
                     ? "bg-blue-50 border-blue-500 text-blue-600"
-                    : "hover:bg-gray-100"
+                    : "hover:bg-gray-100 dark:bg-slate-800/80"
                 }`}
               >
                 <input
@@ -197,7 +197,7 @@ function CreateCourse({ setModal ,setCourses}: CreateCourseProps) {
             type="file"
             accept="image/*"
             onChange={(e) => setImage(e.target.files?.[0] || null)}
-            className="w-full text-sm text-gray-600 file:py-2 file:px-4 file:rounded-md file:border-0 file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+            className="w-full text-sm text-gray-600 dark:text-gray-300 file:py-2 file:px-4 file:rounded-md file:border-0 file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
           />
         </div>
 

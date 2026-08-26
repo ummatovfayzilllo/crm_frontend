@@ -110,8 +110,8 @@ function CoursesRender() {
             {/* Header Section */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl sm:text-3xl font-bold text-gray-800 tracking-tight">Kurslar Boshqaruvi</h1>
-                    <p className="text-gray-500 mt-1 text-sm sm:text-base">Platformadagi barcha kurslarni boshqarish va tahlil qilish</p>
+                    <h1 className="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-gray-100 tracking-tight">Kurslar Boshqaruvi</h1>
+                    <p className="text-gray-500 dark:text-gray-400 mt-1 text-sm sm:text-base">Platformadagi barcha kurslarni boshqarish va tahlil qilish</p>
                 </div>
                 <button
                     onClick={() => setIsOpenModal(true)}
@@ -126,39 +126,39 @@ function CoursesRender() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                 {loading ? (
                     Array.from({ length: 3 }).map((_, i) => (
-                        <div key={i} className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm animate-pulse">
-                            <div className="h-10 w-10 bg-gray-200 rounded-lg mb-4"></div>
-                            <div className="h-8 w-24 bg-gray-200 rounded mb-2"></div>
-                            <div className="h-4 w-32 bg-gray-200 rounded"></div>
+                        <div key={i} className="bg-white dark:bg-slate-900/80 dark:backdrop-blur-md rounded-2xl p-6 border border-gray-100 dark:border-slate-700/50 shadow-sm animate-pulse">
+                            <div className="h-10 w-10 bg-gray-200 dark:bg-slate-700/80 rounded-lg mb-4"></div>
+                            <div className="h-8 w-24 bg-gray-200 dark:bg-slate-700/80 rounded mb-2"></div>
+                            <div className="h-4 w-32 bg-gray-200 dark:bg-slate-700/80 rounded"></div>
                         </div>
                     ))
                 ) : (
                     <>
-                        <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm flex items-start gap-4">
+                        <div className="bg-white dark:bg-slate-900/80 dark:backdrop-blur-md rounded-2xl p-6 border border-gray-100 dark:border-slate-700/50 shadow-sm flex items-start gap-4">
                             <div className="p-3 bg-blue-50 text-blue-600 rounded-xl">
                                 <BookOpen size={24} />
                             </div>
                             <div>
-                                <h3 className="text-3xl font-bold text-gray-800">{totalCourses}</h3>
-                                <p className="text-sm text-gray-500 font-medium mt-1">Jami Kurslar</p>
+                                <h3 className="text-3xl font-bold text-gray-800 dark:text-gray-100">{totalCourses}</h3>
+                                <p className="text-sm text-gray-500 dark:text-gray-400 font-medium mt-1">Jami Kurslar</p>
                             </div>
                         </div>
-                        <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm flex items-start gap-4">
+                        <div className="bg-white dark:bg-slate-900/80 dark:backdrop-blur-md rounded-2xl p-6 border border-gray-100 dark:border-slate-700/50 shadow-sm flex items-start gap-4">
                             <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl">
                                 <CheckCircle2 size={24} />
                             </div>
                             <div>
-                                <h3 className="text-3xl font-bold text-gray-800">{publishedCourses}</h3>
-                                <p className="text-sm text-gray-500 font-medium mt-1">Faol (Published)</p>
+                                <h3 className="text-3xl font-bold text-gray-800 dark:text-gray-100">{publishedCourses}</h3>
+                                <p className="text-sm text-gray-500 dark:text-gray-400 font-medium mt-1">Faol (Published)</p>
                             </div>
                         </div>
-                        <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm flex items-start gap-4">
+                        <div className="bg-white dark:bg-slate-900/80 dark:backdrop-blur-md rounded-2xl p-6 border border-gray-100 dark:border-slate-700/50 shadow-sm flex items-start gap-4">
                             <div className="p-3 bg-amber-50 text-amber-600 rounded-xl">
                                 <TrendingUp size={24} />
                             </div>
                             <div>
-                                <h3 className="text-3xl font-bold text-gray-800">{draftCourses}</h3>
-                                <p className="text-sm text-gray-500 font-medium mt-1">Kutilayotgan (Draft)</p>
+                                <h3 className="text-3xl font-bold text-gray-800 dark:text-gray-100">{draftCourses}</h3>
+                                <p className="text-sm text-gray-500 dark:text-gray-400 font-medium mt-1">Kutilayotgan (Draft)</p>
                             </div>
                         </div>
                     </>
@@ -166,7 +166,7 @@ function CoursesRender() {
             </div>
 
             {/* Toolbar (Search & Filter) */}
-            <div className="flex flex-col md:flex-row gap-4 bg-white p-4 rounded-2xl border border-gray-100 shadow-sm">
+            <div className="flex flex-col md:flex-row gap-4 bg-white dark:bg-slate-900/80 dark:backdrop-blur-md p-4 rounded-2xl border border-gray-100 dark:border-slate-700/50 shadow-sm">
                 <div className="relative flex-1 w-full">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
                     <input
@@ -174,19 +174,19 @@ function CoursesRender() {
                         placeholder="Kurs nomini qidiring..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm"
+                        className="w-full pl-10 pr-4 py-2.5 bg-gray-50 dark:bg-slate-800/60 border border-gray-200 dark:border-slate-700/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm"
                     />
                 </div>
                 <div className="flex items-center gap-2 w-full md:w-auto overflow-x-auto pb-1 md:pb-0">
-                    <div className="flex bg-gray-50 p-1 rounded-xl border border-gray-200 min-w-max">
+                    <div className="flex bg-gray-50 dark:bg-slate-800/60 p-1 rounded-xl border border-gray-200 dark:border-slate-700/50 min-w-max">
                         {(["all", "published", "draft"] as const).map((status) => (
                             <button
                                 key={status}
                                 onClick={() => setFilterStatus(status)}
                                 className={`px-4 py-1.5 text-sm font-medium rounded-lg transition-colors capitalize ${
                                     filterStatus === status
-                                        ? "bg-white text-indigo-600 shadow-sm border border-gray-100"
-                                        : "text-gray-500 hover:text-gray-700"
+                                        ? "bg-white dark:bg-slate-900/80 dark:backdrop-blur-md text-indigo-600 shadow-sm border border-gray-100 dark:border-slate-700/50"
+                                        : "text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-200"
                                 }`}
                             >
                                 {status === "all" ? "Barchasi" : status === "published" ? "Faol" : "Nofaol"}
@@ -200,17 +200,17 @@ function CoursesRender() {
             {loading ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
                     {Array.from({ length: 8 }).map((_, i) => (
-                        <div key={i} className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
-                            <div className="h-48 bg-gray-200 animate-pulse"></div>
+                        <div key={i} className="bg-white dark:bg-slate-900/80 dark:backdrop-blur-md rounded-2xl overflow-hidden border border-gray-100 dark:border-slate-700/50 shadow-sm">
+                            <div className="h-48 bg-gray-200 dark:bg-slate-700/80 animate-pulse"></div>
                             <div className="p-5 space-y-4">
-                                <div className="h-6 w-3/4 bg-gray-200 rounded animate-pulse"></div>
+                                <div className="h-6 w-3/4 bg-gray-200 dark:bg-slate-700/80 rounded animate-pulse"></div>
                                 <div className="space-y-2">
-                                    <div className="h-4 w-1/2 bg-gray-200 rounded animate-pulse"></div>
-                                    <div className="h-4 w-2/3 bg-gray-200 rounded animate-pulse"></div>
+                                    <div className="h-4 w-1/2 bg-gray-200 dark:bg-slate-700/80 rounded animate-pulse"></div>
+                                    <div className="h-4 w-2/3 bg-gray-200 dark:bg-slate-700/80 rounded animate-pulse"></div>
                                 </div>
-                                <div className="pt-4 flex gap-2 border-t border-gray-100">
-                                    <div className="h-9 w-full bg-gray-200 rounded-xl animate-pulse"></div>
-                                    <div className="h-9 w-full bg-gray-200 rounded-xl animate-pulse"></div>
+                                <div className="pt-4 flex gap-2 border-t border-gray-100 dark:border-slate-700/50">
+                                    <div className="h-9 w-full bg-gray-200 dark:bg-slate-700/80 rounded-xl animate-pulse"></div>
+                                    <div className="h-9 w-full bg-gray-200 dark:bg-slate-700/80 rounded-xl animate-pulse"></div>
                                 </div>
                             </div>
                         </div>
@@ -221,10 +221,10 @@ function CoursesRender() {
                     {filteredCourses.map((course) => (
                         <div
                             key={course.id}
-                            className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg transition-shadow duration-300 group flex flex-col"
+                            className="bg-white dark:bg-slate-900/80 dark:backdrop-blur-md rounded-2xl overflow-hidden border border-gray-100 dark:border-slate-700/50 shadow-sm hover:shadow-lg transition-shadow duration-300 group flex flex-col"
                         >
                             {/* Card Image */}
-                            <div className="relative h-48 bg-gray-100 overflow-hidden">
+                            <div className="relative h-48 bg-gray-100 dark:bg-slate-800/80 overflow-hidden">
                                 {course.image ? (
                                     <img
                                         src={course.image.startsWith("http") ? course.image : `http://localhost:15976/${course.image}`}
@@ -255,7 +255,7 @@ function CoursesRender() {
                                         setIsOpenUpdateModal(true)
                                         setSelectedCourse(course)
                                     }}
-                                    className="absolute top-3 right-3 p-2 bg-white/90 hover:bg-white text-gray-700 rounded-full shadow-sm backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity"
+                                    className="absolute top-3 right-3 p-2 bg-white dark:bg-slate-900/80 dark:backdrop-blur-md/90 hover:bg-white dark:bg-slate-900/80 dark:backdrop-blur-md text-gray-700 dark:text-gray-200 rounded-full shadow-sm backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity"
                                 >
                                     <Edit size={16} />
                                 </button>
@@ -263,20 +263,20 @@ function CoursesRender() {
 
                             {/* Card Content */}
                             <div className="p-5 flex-1 flex flex-col">
-                                <h3 className="text-xl font-bold text-gray-800 line-clamp-1 mb-3" title={course.name}>
+                                <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 line-clamp-1 mb-3" title={course.name}>
                                     {course.name}
                                 </h3>
 
                                 <div className="space-y-2.5 mb-6 flex-1">
-                                    <div className="flex items-center text-sm text-gray-600">
+                                    <div className="flex items-center text-sm text-gray-600 dark:text-gray-300">
                                         <span className="font-semibold text-indigo-600 w-24">Narxi:</span>
                                         <span className="font-medium">{course.price.toLocaleString("uz-UZ")} UZS</span>
                                     </div>
-                                    <div className="flex items-center text-sm text-gray-600">
+                                    <div className="flex items-center text-sm text-gray-600 dark:text-gray-300">
                                         <Clock className="w-4 h-4 mr-2 text-gray-400" />
                                         <span>{course.durationMont} oy • {course.durationMinut} daqiqa/dars</span>
                                     </div>
-                                    <div className="flex items-center text-sm text-gray-600">
+                                    <div className="flex items-center text-sm text-gray-600 dark:text-gray-300">
                                         <Calendar className="w-4 h-4 mr-2 text-gray-400" />
                                         <span className="truncate" title={course.weekDays.join(", ")}>
                                             {course.weekDays.length ? course.weekDays.join(", ") : "Belgilanmagan"}
@@ -285,7 +285,7 @@ function CoursesRender() {
                                 </div>
 
                                 {/* Actions */}
-                                <div className="flex items-center gap-2 pt-4 border-t border-gray-100">
+                                <div className="flex items-center gap-2 pt-4 border-t border-gray-100 dark:border-slate-700/50">
                                     <button
                                         onClick={(e) => updateCoursePublished(course, e)}
                                         className={`flex-1 py-2 text-sm font-medium rounded-xl transition-colors ${
@@ -312,12 +312,12 @@ function CoursesRender() {
                     ))}
                 </div>
             ) : (
-                <div className="bg-white rounded-2xl p-12 text-center border border-gray-100 shadow-sm flex flex-col items-center justify-center">
-                    <div className="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mb-4">
+                <div className="bg-white dark:bg-slate-900/80 dark:backdrop-blur-md rounded-2xl p-12 text-center border border-gray-100 dark:border-slate-700/50 shadow-sm flex flex-col items-center justify-center">
+                    <div className="w-20 h-20 bg-gray-50 dark:bg-slate-800/60 rounded-full flex items-center justify-center mb-4">
                         <Filter className="text-gray-400" size={32} />
                     </div>
-                    <h3 className="text-lg font-bold text-gray-800 mb-1">Kurslar topilmadi</h3>
-                    <p className="text-gray-500 max-w-sm mx-auto">
+                    <h3 className="text-lg font-bold text-gray-800 dark:text-gray-100 mb-1">Kurslar topilmadi</h3>
+                    <p className="text-gray-500 dark:text-gray-400 max-w-sm mx-auto">
                         Qidiruv so'rovingiz yoki filtrlaringizga mos keladigan kurslar mavjud emas.
                     </p>
                     <button

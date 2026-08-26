@@ -46,7 +46,7 @@ function CreateRoom({ setModal, setRooms }: CreateroomPropsType) {
   }
 
   return (
-    <div className="fixed top-0 right-0 h-screen w-[30%] border-l-2 bg-white shadow-2xl overflow-y-auto p-4">
+    <div className="fixed top-0 right-0 h-screen w-[30%] border-l-2 bg-white dark:bg-slate-900/80 dark:backdrop-blur-md shadow-2xl overflow-y-auto p-4">
       <div className="flex">
         <h2 className="text-xl font-semibold mb-4">Create Room</h2>
         <button className="rounded-2xl shadow-2xl p-2 " onClick={() => setModal(false)}>Close</button>
