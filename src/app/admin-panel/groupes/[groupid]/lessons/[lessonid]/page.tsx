@@ -335,21 +335,12 @@ export default function LessonDetailPage({ params }: LessonDetailPageProps) {
         })
       )
 
-      // Update lesson attendCount and completion time if needed
-      try {
-        await Lessons.updateLesson(lessonid, {
+      // Update lesson local state if needed (attendCount and endDate are computed on backend)
+      if (lesson) {
+        setLesson({
+          ...lesson,
           attendCount: stats.present,
-          endDate: lesson?.endDate || new Date().toISOString(),
         })
-        if (lesson) {
-          setLesson({
-            ...lesson,
-            attendCount: stats.present,
-            endDate: lesson.endDate || new Date().toISOString(),
-          })
-        }
-      } catch (e) {
-        console.warn("Dars ma'lumotlarini yangilashda ogohlantirish:", e)
       }
 
       setSaveSuccess(true)
