@@ -83,14 +83,16 @@ function Header() {
             className="fixed inset-0 bg-black/50 transition-opacity"
             onClick={() => setMobileMenuOpen(false)}
           ></div>
-          <div className="relative w-64 bg-violet-400 dark:bg-gray-900 shadow-xl flex flex-col h-full z-10 p-4 transform transition-transform">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-xl font-bold text-white">Menu</h2>
+          <div className="relative w-72 bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border-r border-gray-200 dark:border-slate-800 shadow-2xl flex flex-col h-full z-10 p-5 transform transition-transform">
+            <div className="flex items-center justify-between mb-6 pb-3 border-b border-gray-100 dark:border-slate-800">
+              <h2 className="text-lg font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
+                🎓 <span>EduCenter</span>
+              </h2>
               <button 
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-2 text-white/80 hover:text-white rounded-md hover:bg-white dark:bg-slate-900/30 dark:backdrop-blur-xl/10"
+                className="p-1.5 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white rounded-xl hover:bg-gray-100 dark:hover:bg-slate-800 transition"
               >
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5" />
               </button>
             </div>
             <div className="flex-1 overflow-y-auto" onClick={() => setMobileMenuOpen(false)}>
