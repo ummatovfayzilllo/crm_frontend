@@ -10,11 +10,30 @@ import Left from "./Left"
 function Header() {
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [isAnimating, setIsAnimating] = useState(false)
   const { theme, setTheme } = useTheme()
   const router = useRouter()
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => setMounted(true), [])
+
+  // Mayin to'lqinli ochish
+  const handleOpenMobileMenu = () => {
+    setMobileMenuOpen(true)
+    // Kichik kechikish bilan animatsiyani ishga tushirish (smooth spring-in)
+    setTimeout(() => {
+      setIsAnimating(true)
+    }, 20)
+  }
+
+  // Mayin to'lqinli yopish
+  const handleCloseMobileMenu = () => {
+    setIsAnimating(false)
+    // Silliq to'lqinsimon sirg'alib chiqib ketgandan so'ng DOM dan o'chirish
+    setTimeout(() => {
+      setMobileMenuOpen(false)
+    }, 420)
+  }
 
   return (
     <header
@@ -25,8 +44,8 @@ function Header() {
     >
       <div className="flex items-center gap-3">
         <button
-          onClick={() => setMobileMenuOpen(true)}
-          className="md:hidden p-2 rounded-md hover:bg-gray-100 dark:hover:bg-slate-800/60 dark:bg-transparent transition-colors"
+          onClick={handleOpenMobileMenu}
+          className="md:hidden p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-slate-800/60 transition-colors active:scale-90"
         >
           <Menu className="w-6 h-6 text-gray-700 dark:text-gray-200" />
         </button>
@@ -76,17 +95,28 @@ function Header() {
         )}
       </div>
 
-      {/* Mobile Drawer (z-[9999] mutlaq yuqori qatlam va butun ekran bo'ylab h-screen) */}
+      {/* 🌊 To'lqinlanuvchi (Wave/Spring) Mobil Drawer */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-[9999] md:hidden">
-          {/* Backdrop qoraytirmasi */}
+          {/* Backdrop qoraytirmasi — mayin paydo bo'lish va o'chish */}
           <div 
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 animate-in fade-in"
-            onClick={() => setMobileMenuOpen(false)}
+            className={cn(
+              "fixed inset-0 bg-black/60 backdrop-blur-md transition-opacity duration-400 ease-in-out",
+              isAnimating ? "opacity-100" : "opacity-0 pointer-events-none"
+            )}
+            onClick={handleCloseMobileMenu}
           />
 
-          {/* Drawer Content (To'liq ekran balandligi h-screen) */}
-          <div className="fixed inset-y-0 left-0 w-80 max-w-[85vw] h-screen bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border-r border-gray-200 dark:border-slate-800 shadow-2xl flex flex-col z-10 p-5 transform transition-transform duration-300 ease-out animate-in slide-in-from-left">
+          {/* Drawer Content — Mayin to'lqinsimon Spring Bezier egri chizig'i bilan */}
+          <div
+            className={cn(
+              "fixed inset-y-0 left-0 w-80 max-w-[85vw] h-screen bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border-r border-gray-200/80 dark:border-slate-800 shadow-2xl flex flex-col z-10 p-5",
+              "transform transition-all duration-400",
+              isAnimating
+                ? "translate-x-0 opacity-100 ease-[cubic-bezier(0.34,1.3,0.64,1)] scale-100"
+                : "-translate-x-full opacity-70 ease-[cubic-bezier(0.4,0,0.2,1)] scale-95"
+            )}
+          >
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-100 dark:border-slate-800 shrink-0">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-sm shadow-md shadow-indigo-500/30">
@@ -97,15 +127,15 @@ function Header() {
                 </h2>
               </div>
               <button 
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-2 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white rounded-xl hover:bg-gray-100 dark:hover:bg-slate-800 transition active:scale-95"
+                onClick={handleCloseMobileMenu}
+                className="p-2 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white rounded-xl hover:bg-gray-100 dark:hover:bg-slate-800 transition active:scale-90"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Menu ro'yxati (To'liq ko'rinuvchi scroll) */}
-            <div className="flex-1 overflow-y-auto pr-1" onClick={() => setMobileMenuOpen(false)}>
+            {/* Menu ro'yxati */}
+            <div className="flex-1 overflow-y-auto pr-1" onClick={handleCloseMobileMenu}>
               <Left />
             </div>
           </div>
