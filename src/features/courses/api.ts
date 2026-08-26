@@ -6,15 +6,10 @@ import { Course } from "@/types";
 export interface CourseDto {
   name: string;
   price: number;
-  monthlyDuration?: number;
   durationMont?: number;
-  lessonDuration?: number;
   durationMinut?: number;
-  lessonInWeek?: number;
   weekDays?: number[];
   published?: boolean;
-  image?: string;
-  [key: string]: any;
 }
 
 export type CreateCourseDto = CourseDto;

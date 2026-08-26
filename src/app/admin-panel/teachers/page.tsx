@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation"
 import CreateUser from "@/components/modal/CreateUser"
 import { User } from "@/types"
 import api from "@/lib/axios"
+import fileService from "@/lib/fileService"
 import { Button } from "@/components/ui/button";export default function Teachers() {
   const { teachers, loading, error, setTeachers } = useAllFetchedData()
   const router = useRouter()
@@ -95,11 +96,15 @@ import { Button } from "@/components/ui/button";export default function Teachers
                       <div className="flex items-center gap-3">
                         {t.user?.image ? (
                           <img
-                            src={t.user.image}
+                            src={fileService.getImageUrl(t.user.image)}
                             alt={t.user.fullName}
                             className="w-10 h-10 rounded-full object-cover border border-gray-200 dark:border-slate-700/50"
+                            onError={(e) => {
+                              (e.target as HTMLElement).style.display = "none"
+                            }}
                           />
-                        ) : (
+                        ) : null}
+                        {(!t.user?.image) && (
                           <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-100 to-blue-50 flex items-center justify-center text-blue-600 font-bold border border-blue-100">
                             {t.user?.fullName?.charAt(0).toUpperCase() || "?"}
                           </div>
@@ -149,11 +154,15 @@ import { Button } from "@/components/ui/button";export default function Teachers
                   <div className="flex items-center gap-3">
                     {t.user?.image ? (
                       <img
-                        src={t.user.image}
+                        src={fileService.getImageUrl(t.user.image)}
                         alt={t.user.fullName}
                         className="w-12 h-12 rounded-full object-cover border border-gray-200 dark:border-slate-700/50 shadow-sm"
+                        onError={(e) => {
+                          (e.target as HTMLElement).style.display = "none"
+                        }}
                       />
-                    ) : (
+                    ) : null}
+                    {(!t.user?.image) && (
                       <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-blue-100 to-blue-50 flex items-center justify-center text-blue-600 font-bold border border-blue-100 shadow-sm">
                         {t.user?.fullName?.charAt(0).toUpperCase() || "?"}
                       </div>

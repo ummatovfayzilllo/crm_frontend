@@ -204,27 +204,21 @@ export default function CourseUpdateModal({
         newUploadedFileName = await fileService.uploadFile(imageFile)
       }
 
-      // 2. Kurs yangilanishi uchun DTO
+      // 2. Kurs yangilanishi uchun DTO (Faqat Backend ruxsat bergan aniq maydonlar)
       setUploadStatus("Kurs ma'lumotlari yangilanmoqda...")
-      const finalImageName =
-        newUploadedFileName !== null ? newUploadedFileName : course.image || ""
 
       const dto = {
         name: form.name.trim(),
         price: Number(form.price),
         durationMont: Number(form.durationMont),
-        monthlyDuration: Number(form.durationMont),
         durationMinut: Number(form.durationMinut),
-        lessonDuration: Number(form.durationMinut),
         weekDays: form.weekDays,
-        lessonInWeek: form.weekDays.length,
         published: form.published,
-        image: finalImageName,
       }
 
       const res = await Courses.coursesApi.update(course.id, dto)
 
-      // 3. Replacement GC: Agar yangi rasm yuklangan bo'lsa va eski rasm mavjud bo'lib yangisidan farq qilsa, eski faylni tozalaymiz
+      // 3. Replacement GC: Agar yangi rasm yuklangan bo'lsa va eski rasm mavjud bo'lsa
       if (
         newUploadedFileName &&
         course.image &&
